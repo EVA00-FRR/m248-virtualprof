@@ -72,10 +72,32 @@ static/style.css      mise en forme (clair / sombre, impression)
 static/logo.svg       logo VirtualProf
 static/login-bg.webp  image de fond de l'écran de connexion (à remplacer par une image libre de droits avant diffusion)
 static/login-bg.svg   fond de secours (dessin original, libre de droits) — non utilisé par défaut
+static/cursors/       curseurs personnalisés « fraise » (dessins originaux)
 static/portail_maquette.html   maquette d'un portail scolaire fictif (pour le pitch)
 .env.example          modèle de configuration
 lancer.bat            installe les dépendances et lance le serveur (Windows)
 ```
+
+### Curseurs personnalisés
+
+L'interface utilise des **curseurs « fraise » en pixel-art** (dessins originaux, dans
+`static/cursors/`), chacun avec son état :
+
+| Fichier | Quand il s'affiche |
+|---|---|
+| `default.png` | Partout par défaut |
+| `pointer.png` | Sur les liens, boutons et listes déroulantes |
+| `text.png` | Dans les champs de saisie |
+| `not-allowed.png` | Sur un bouton désactivé |
+| `progress.png` | Pendant que VirtualProf réfléchit (classe `busy` posée par `app.js`) |
+
+**Pour revenir aux curseurs normaux** (par exemple pour une présentation au jury) :
+supprimer le bloc « Curseurs personnalisés » à la fin de `static/style.css`. Rien
+d'autre à changer — chaque règle a déjà un curseur système en solution de repli.
+
+Pour modifier les dessins : ce sont des PNG de 32 × 32 pixels. Le couple de chiffres
+après `url(...)` dans le CSS est le **point actif** (la pointe du curseur) ; il faut
+l'ajuster si on change la forme.
 
 ### Maquette du portail scolaire
 
