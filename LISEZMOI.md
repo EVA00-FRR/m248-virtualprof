@@ -14,6 +14,8 @@ Réponse à l'appel d'offres du DIP : une solution web avec de l'IA pour l'écol
 | `07_Modele_rapport` | Modèle de rapport vide (Word), à réutiliser par d'autres groupes ; version en ligne : https://claude.ai/artifact/M2988YjoH4ic39qLPuYfD1 |
 | `06_Rendus` | Rapport en Word et en PDF, avec page de garde et numéros de page (copie du rapport en ligne, état du 1er décembre 2026) |
 | `08_Pitch` | Script oral du pitch et marche à suivre pour exporter les diapos ; diapos en ligne : https://claude.ai/artifact/3Hvj5LjaxFDb2MwfNdb2m5 |
+| `09_Doc_utilisateur` | Guide d'utilisation de VirtualProf : partie élève, partie enseignant·e, dépannage |
+| `docs` | Captures d'écran du prototype utilisées par le README et le guide |
 
 ## Rendus en ligne
 

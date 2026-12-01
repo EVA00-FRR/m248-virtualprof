@@ -71,7 +71,8 @@ réponses préécrites par thème et correction des erreurs fréquentes. Rien à
 | **Réel** | `.env` rempli | Micro, transcription Whisper, vraie IA, bilan rédigé par l'IA |
 | **Secours** | l'IA ne répond pas | La séance continue avec les réponses préécrites — le cours n'est jamais bloqué |
 
-Détails et configuration : [`05_Prototype/README.md`](05_Prototype/README.md)
+📖 **Comment s'en servir** → [Guide d'utilisation](09_Doc_utilisateur/Guide_utilisateur.md) (élève et enseignant·e)
+🔧 Installation et configuration → [`05_Prototype/README.md`](05_Prototype/README.md)
 
 ## Architecture
 
@@ -109,6 +110,7 @@ La **clé API ne quitte jamais le serveur** : le navigateur ne parle qu'à FastA
 | [`05_Prototype`](05_Prototype) | **Le prototype** — serveur, interface, scénarios de démo |
 | [`06_Rendus`](06_Rendus) | Rapport de projet (Word + PDF) |
 | [`08_Pitch`](08_Pitch) | Pitch PowerPoint et script oral |
+| [`09_Doc_utilisateur`](09_Doc_utilisateur) | **Guide d'utilisation** — élève, enseignant·e, dépannage |
 
 Index détaillé : [`LISEZMOI.md`](LISEZMOI.md)
 
