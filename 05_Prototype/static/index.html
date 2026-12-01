@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VirtualProf</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div id="login-bg" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">VP</span>
+      <div>
+        <h1>VirtualProf</h1>
+        <p>Ton professeur de langue pour pratiquer l'oral</p>
+      </div>
+    </div>
+    <div class="top-right">
+      <span id="mode" class="badge" hidden></span>
+      <span id="user" class="user" hidden>
+        <span id="user-name"></span>
+        <button id="btn-logout" class="ghost small" type="button">Se déconnecter</button>
+      </span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Étape 0 : connexion (simulée) -->
+    <section id="login" class="card login-card">
+      <div class="id-header">
+        <img src="/static/logo.svg" alt="VirtualProf" class="id-logo">
+        <span class="id-title">Identification</span>
+      </div>
+      <span class="badge-maquette">Maquette · connexion simulée</span>
+      <h2>Espace scolaire VirtualProf</h2>
+      <p class="lead">Veuillez saisir votre identifiant et votre mot de passe.</p>
+
+      <form id="form-login" class="login-form">
+        <label>Identifiant
+          <input id="login-id" type="text" autocomplete="username" placeholder="prenom.nom" required>
+        </label>
+        <label>Mot de passe
+          <input id="login-pw" type="password" autocomplete="current-password" placeholder="••••••••" required>
+        </label>
+        <button class="primary sso" type="submit">Se connecter</button>
+      </form>
+      <div class="id-links">
+        <a href="#" id="lnk-forgot">Mot de passe oublié ?</a>
+        <a href="#" id="lnk-activate">Activer mon compte</a>
+        <a href="#" id="lnk-aide">Aide</a>
+      </div>
+      <p class="demo-note">⚠️ Maquette de démonstration : n'importe quel identifiant et n'importe quel
+        mot de passe fonctionnent. Aucune vérification n'est faite, ce n'est pas un vrai service.</p>
+
+      <button id="btn-sso" class="ghost comptes-toggle" type="button">Ou choisir un compte de démonstration</button>
+      <p id="comptes-hint" class="hint" hidden>Choisis un compte de démonstration :</p>
+      <div id="comptes" class="comptes" hidden></div>
+      <p id="login-msg" class="status" role="status"></p>
+      <p class="hint">La session dure 2 heures. Aucune donnée n'est enregistrée sur un serveur.</p>
+    </section>
+
+    <!-- Tableau de bord de l'enseignant -->
+    <section id="dashboard" class="card" hidden>
+      <div class="session-head">
+        <h2 id="dash-title">Bilans de la classe</h2>
+        <div class="session-actions">
+          <button id="btn-dash-clear" class="ghost">Effacer les bilans</button>
+          <button id="btn-dash-try" class="primary">Essayer une séance</button>
+        </div>
+      </div>
+      <div id="dash-stats" class="stats"></div>
+      <div id="dash-list" class="dash-list"></div>
+      <p class="hint">Prototype : les bilans sont gardés seulement dans ce navigateur, pas sur le serveur.</p>
+    </section>
+
+    <!-- Étape 1 : réglages de la séance -->
+    <section id="setup" class="card" hidden>
+      <h2 id="setup-title">Nouvelle séance</h2>
+      <div class="fields">
+        <label>Langue
+          <select id="langue"></select>
+        </label>
+        <label>Niveau
+          <select id="niveau"></select>
+        </label>
+        <label>Thème
+          <select id="theme"></select>
+        </label>
+      </div>
+      <div class="session-actions">
+        <button id="btn-start" class="primary">Commencer la conversation</button>
+        <button id="btn-back-dash" class="ghost" hidden>Retour au tableau de bord</button>
+      </div>
+      <p class="hint">Mets ton casque. Aucune conversation n'est enregistrée sur le serveur.</p>
+    </section>
+
+    <!-- Étape 2 : conversation -->
+    <section id="session" class="card" hidden>
+      <div class="session-head">
+        <h2 id="session-title">Conversation</h2>
+        <div class="session-actions">
+          <label id="voice-toggle" class="toggle"><input type="checkbox" id="voice-on" checked> Lire à voix haute</label>
+          <button id="btn-end" class="ghost">Terminer la séance</button>
+        </div>
+      </div>
+      <ol id="chat" class="chat" aria-live="polite"></ol>
+
+      <div class="composer">
+        <button id="btn-mic" class="mic" aria-pressed="false" title="Appuie pour parler, appuie encore pour envoyer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2Z"/></svg>
+          <span id="mic-label">Parler</span>
+        </button>
+        <form id="form-text" class="text-form">
+          <input id="input-text" type="text" autocomplete="off" placeholder="… ou écris ta phrase ici" maxlength="500">
+          <button class="primary" type="submit">Envoyer</button>
+        </form>
+      </div>
+      <p id="mic-hint" class="hint">Appuie sur « Parler », ou maintiens la touche Espace pendant que tu parles.</p>
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <!-- Étape 3 : bilan pour l'enseignant -->
+    <section id="report" class="card" hidden>
+      <h2>Bilan pour l'enseignant</h2>
+      <p id="report-sent" class="sent" hidden></p>
+      <div id="stats" class="stats"></div>
+      <pre id="bilan" class="bilan"></pre>
+      <div class="report-actions">
+        <button id="btn-copy" class="ghost">Copier le bilan</button>
+        <button id="btn-print" class="ghost">Imprimer</button>
+        <button id="btn-restart" class="primary">Nouvelle séance</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>Arasaka IT · Prototype pour le DIP · Données hébergées en Suisse</footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

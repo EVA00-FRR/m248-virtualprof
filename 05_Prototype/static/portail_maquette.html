@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portail scolaire — maquette</title>
+<style>
+  :root {
+    --navy: #14213D; --blue: #1F5BC4; --gold: #F2B544; --cream: #F6F4EF;
+    --ink: #1b2433; --muted: #5b6577; --line: #dde2ec; --card: #fff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; color: var(--ink); background: #eef1f6; }
+  .maquette-bar {
+    background: var(--gold); color: #3a2f16; text-align: center; font-weight: 700; font-size: .85rem;
+    padding: 6px 16px; letter-spacing: .3px;
+  }
+  .topbar {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    background: var(--card); border-bottom: 1px solid var(--line); padding: 14px 24px;
+  }
+  .topbar .mark {
+    width: 40px; height: 40px; border-radius: 10px; background: var(--navy); color: #fff;
+    display: grid; place-items: center; font-weight: 800; font-family: Georgia, serif;
+  }
+  .topbar h1 { margin: 0; font-size: 1.15rem; }
+  .topbar p { margin: 0; color: var(--muted); font-size: .85rem; }
+  .tabs { margin-left: auto; display: flex; gap: 20px; color: var(--muted); font-size: .95rem; flex-wrap: wrap; }
+  .tabs .on { color: var(--navy); font-weight: 700; border-bottom: 3px solid var(--navy); padding-bottom: 2px; }
+  main { max-width: 1040px; margin: 24px auto; padding: 0 20px; }
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .group h2 { font-size: 1.3rem; color: var(--navy); margin: 0 0 14px; }
+  .tile {
+    display: flex; gap: 14px; align-items: flex-start; background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; text-decoration: none; color: inherit;
+  }
+  .tile .ico { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; font-size: 1.4rem; flex: none; }
+  .tile strong { display: block; font-size: 1.05rem; }
+  .tile span { color: var(--muted); font-size: .88rem; }
+  .tile.vp {
+    border: 2px solid var(--blue); background: linear-gradient(180deg, #f4f7ff, #fff);
+    box-shadow: 0 6px 18px rgba(31,91,196,.15);
+  }
+  .tile.vp .ico { background: var(--navy); padding: 4px; }
+  .tile.vp .ico img { width: 100%; height: 100%; }
+  .badge-new { display: inline-block; background: var(--gold); color: #3a2f16; font-size: .7rem; font-weight: 800;
+    padding: 1px 7px; border-radius: 999px; margin-left: 6px; vertical-align: middle; }
+  footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 20px; }
+  .note { max-width: 1040px; margin: 0 auto 8px; padding: 0 20px; color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+  <div class="maquette-bar">MAQUETTE — portail scolaire fictif, créé pour la démonstration du projet VirtualProf. Ceci n'est pas un vrai service.</div>
+
+  <header class="topbar">
+    <span class="mark">P</span>
+    <div>
+      <h1>Portail scolaire</h1>
+      <p>Espace numérique de l'élève — exemple</p>
+    </div>
+    <nav class="tabs">
+      <span class="on">Élèves</span>
+      <span>Enseignants</span>
+      <span>Aide</span>
+    </nav>
+  </header>
+
+  <p class="note">Exemple de portail d'école. VirtualProf s'y ajouterait comme une application parmi les autres : l'élève clique sur la tuile et entre directement, sans nouveau mot de passe.</p>
+
+  <main>
+    <div class="groups">
+      <section class="group">
+        <h2>Apprendre</h2>
+        <a class="tile vp" href="#">
+          <span class="ico"><img src="logo.svg" alt="VirtualProf"></span>
+          <span><strong>VirtualProf <span class="badge-new">Nouveau</span></strong>
+          <span>Pratiquer une langue à l'oral avec un professeur virtuel</span></span>
+        </a>
+        <a class="tile" href="#">
+          <span class="ico" style="background:#e9f0ff;">📚</span>
+          <span><strong>Cours en ligne</strong><span>Leçons, exercices et devoirs</span></span>
+        </a>
+        <a class="tile" href="#">
+          <span class="ico" style="background:#eafaf0;">🧠</span>
+          <span><strong>Réviser</strong><span>Quiz et fiches de révision</span></span>
+        </a>
+      </section>
+
+      <section class="group">
+        <h2>Communiquer</h2>
+        <a class="tile" href="#">
+          <span class="ico" style="background:#fdeeee;">✉️</span>
+          <span><strong>Messagerie</strong><span>Courriel de l'école</span></span>
+        </a>
+        <a class="tile" href="#">
+          <span class="ico" style="background:#eef2ff;">📅</span>
+          <span><strong>Agenda</strong><span>Calendrier des cours</span></span>
+        </a>
+        <a class="tile" href="#">
+          <span class="ico" style="background:#eafaf6;">📁</span>
+          <span><strong>Mes fichiers</strong><span>Espace de stockage</span></span>
+        </a>
+      </section>
+
+      <section class="group">
+        <h2>Se documenter</h2>
+        <a class="tile" href="#">
+          <span class="ico" style="background:#f1eefb;">🔎</span>
+          <span><strong>Dictionnaire</strong><span>Définitions et traductions</span></span>
+        </a>
+        <a class="tile" href="#">
+          <span class="ico" style="background:#eef6ff;">🌐</span>
+          <span><strong>Encyclopédie</strong><span>Articles vérifiés</span></span>
+        </a>
+        <a class="tile" href="#">
+          <span class="ico" style="background:#fff3e0;">🎬</span>
+          <span><strong>Médiathèque</strong><span>Vidéos pédagogiques</span></span>
+        </a>
+      </section>
+    </div>
+  </main>
+
+  <footer>Maquette · Arasaka IT · Module 248 — portail fictif pour illustrer l'intégration de VirtualProf</footer>
+</body>
+</html>

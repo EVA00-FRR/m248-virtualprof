@@ -1,0 +1,59 @@
+{
+  "_lisez_moi": "Réponses préécrites du mode démo et du mode secours. Une liste de 6 questions par thème et par langue. On peut modifier les textes librement ; garder les mêmes noms de thèmes que dans server.py.",
+  "fr": {
+    "ouverture": "Bonjour ! Je suis VirtualProf. Aujourd'hui, on parle de « {theme} ».",
+    "reactions": ["Très bien !", "Super, merci !", "D'accord, c'est intéressant !", "Bravo !", "Ah, chouette !"],
+    "fin": "Merci pour cette belle conversation ! Clique sur « Terminer la séance » pour voir ton bilan.",
+    "titres": {"se présenter": "se présenter", "l'école": "l'école", "les loisirs": "les loisirs", "la famille": "la famille", "la nourriture": "la nourriture", "les vacances": "les vacances"},
+    "themes": {
+      "se présenter": ["Comment ça va aujourd'hui ?", "Quel âge as-tu ?", "Dans quelle classe es-tu ?", "Quelles langues est-ce que tu parles ?", "Qu'est-ce que tu aimes faire ?", "Quel est ton animal préféré ?"],
+      "l'école": ["Quelle est ta matière préférée ?", "Pourquoi est-ce que tu aimes cette matière ?", "Comment est-ce que tu vas à l'école ?", "Qu'est-ce que tu manges à midi ?", "Qu'est-ce que tu fais pendant la récréation ?", "Quelle matière est difficile pour toi ?"],
+      "les loisirs": ["Qu'est-ce que tu fais après l'école ?", "Est-ce que tu fais du sport ?", "Quelle musique est-ce que tu écoutes ?", "Avec qui est-ce que tu passes ton temps libre ?", "Qu'est-ce que tu fais le week-end ?", "Quel est ton film ou ta série préférée ?"],
+      "la famille": ["Est-ce que tu as des frères et sœurs ?", "Qu'est-ce que vous aimez faire ensemble en famille ?", "Est-ce que tu as un animal à la maison ?", "Qui prépare les repas chez toi ?", "Qu'est-ce que tu fais avec ta famille le dimanche ?", "Comment est-ce que vous fêtez les anniversaires ?"],
+      "la nourriture": ["Quel est ton plat préféré ?", "Qu'est-ce que tu manges au petit-déjeuner ?", "Est-ce que tu sais cuisiner ?", "Quel fruit est-ce que tu préfères ?", "Qu'est-ce que tu n'aimes pas manger ?", "Quelle est ta boisson préférée ?"],
+      "les vacances": ["Où est-ce que tu aimes aller en vacances ?", "Tu préfères la mer ou la montagne ?", "Qu'est-ce que tu as fait pendant les dernières vacances ?", "Avec qui est-ce que tu pars en vacances ?", "Quel temps fait-il pendant tes vacances préférées ?", "Où est-ce que tu voudrais aller un jour ?"]
+    }
+  },
+  "de": {
+    "ouverture": "Hallo! Ich bin VirtualProf. Heute sprechen wir über das Thema « {theme} ».",
+    "reactions": ["Sehr gut!", "Super, danke!", "Interessant!", "Prima!", "Toll!"],
+    "fin": "Danke für das schöne Gespräch! Klicke auf « Terminer la séance », um deine Bilanz zu sehen.",
+    "titres": {"se présenter": "sich vorstellen", "l'école": "die Schule", "les loisirs": "die Freizeit", "la famille": "die Familie", "la nourriture": "das Essen", "les vacances": "die Ferien"},
+    "themes": {
+      "se présenter": ["Wie geht es dir heute?", "Wie alt bist du?", "In welche Klasse gehst du?", "Welche Sprachen sprichst du?", "Was machst du gern?", "Was ist dein Lieblingstier?"],
+      "l'école": ["Was ist dein Lieblingsfach?", "Warum magst du dieses Fach?", "Wie kommst du zur Schule?", "Was isst du am Mittag?", "Was machst du in der Pause?", "Welches Fach ist schwierig für dich?"],
+      "les loisirs": ["Was machst du nach der Schule?", "Machst du Sport?", "Welche Musik hörst du?", "Mit wem verbringst du deine Freizeit?", "Was machst du am Wochenende?", "Was ist dein Lieblingsfilm oder deine Lieblingsserie?"],
+      "la famille": ["Hast du Geschwister?", "Was macht ihr gern zusammen in der Familie?", "Hast du ein Haustier?", "Wer kocht bei dir zu Hause?", "Was machst du am Sonntag mit deiner Familie?", "Wie feiert ihr Geburtstage?"],
+      "la nourriture": ["Was ist dein Lieblingsessen?", "Was isst du zum Frühstück?", "Kannst du kochen?", "Welches Obst magst du am liebsten?", "Was isst du nicht gern?", "Was ist dein Lieblingsgetränk?"],
+      "les vacances": ["Wohin fährst du gern in die Ferien?", "Magst du lieber das Meer oder die Berge?", "Was hast du in den letzten Ferien gemacht?", "Mit wem fährst du in die Ferien?", "Wie ist das Wetter in deinen Lieblingsferien?", "Wohin möchtest du einmal reisen?"]
+    }
+  },
+  "it": {
+    "ouverture": "Ciao! Sono VirtualProf. Oggi parliamo di « {theme} ».",
+    "reactions": ["Molto bene!", "Bravo, grazie!", "Interessante!", "Perfetto!", "Che bello!"],
+    "fin": "Grazie per questa bella conversazione! Clicca su « Terminer la séance » per vedere il tuo bilancio.",
+    "titres": {"se présenter": "presentarsi", "l'école": "la scuola", "les loisirs": "il tempo libero", "la famille": "la famiglia", "la nourriture": "il cibo", "les vacances": "le vacanze"},
+    "themes": {
+      "se présenter": ["Come stai oggi?", "Quanti anni hai?", "In che classe sei?", "Quali lingue parli?", "Che cosa ti piace fare?", "Qual è il tuo animale preferito?"],
+      "l'école": ["Qual è la tua materia preferita?", "Perché ti piace questa materia?", "Come vai a scuola?", "Che cosa mangi a pranzo?", "Che cosa fai durante la ricreazione?", "Quale materia è difficile per te?"],
+      "les loisirs": ["Che cosa fai dopo la scuola?", "Fai sport?", "Che musica ascolti?", "Con chi passi il tempo libero?", "Che cosa fai nel fine settimana?", "Qual è il tuo film o la tua serie preferita?"],
+      "la famille": ["Hai fratelli o sorelle?", "Che cosa vi piace fare insieme in famiglia?", "Hai un animale a casa?", "Chi cucina a casa tua?", "Che cosa fai la domenica con la tua famiglia?", "Come festeggiate i compleanni?"],
+      "la nourriture": ["Qual è il tuo piatto preferito?", "Che cosa mangi a colazione?", "Sai cucinare?", "Qual è il tuo frutto preferito?", "Che cosa non ti piace mangiare?", "Qual è la tua bevanda preferita?"],
+      "les vacances": ["Dove ti piace andare in vacanza?", "Preferisci il mare o la montagna?", "Che cosa hai fatto durante le ultime vacanze?", "Con chi vai in vacanza?", "Che tempo fa durante le tue vacanze preferite?", "Dove vorresti andare un giorno?"]
+    }
+  },
+  "en": {
+    "ouverture": "Hello! I'm VirtualProf. Today we're talking about « {theme} ».",
+    "reactions": ["Very good!", "Great, thank you!", "Interesting!", "Well done!", "Nice!"],
+    "fin": "Thank you for this nice conversation! Click « Terminer la séance » to see your report.",
+    "titres": {"se présenter": "introducing yourself", "l'école": "school", "les loisirs": "free time", "la famille": "family", "la nourriture": "food", "les vacances": "holidays"},
+    "themes": {
+      "se présenter": ["How are you today?", "How old are you?", "What year are you in at school?", "Which languages do you speak?", "What do you like doing?", "What is your favourite animal?"],
+      "l'école": ["What is your favourite subject?", "Why do you like this subject?", "How do you get to school?", "What do you eat at lunchtime?", "What do you do at break time?", "Which subject is difficult for you?"],
+      "les loisirs": ["What do you do after school?", "Do you play any sport?", "What music do you listen to?", "Who do you spend your free time with?", "What do you do at the weekend?", "What is your favourite film or series?"],
+      "la famille": ["Have you got any brothers or sisters?", "What do you like doing together as a family?", "Have you got a pet?", "Who cooks at home?", "What do you do with your family on Sundays?", "How do you celebrate birthdays?"],
+      "la nourriture": ["What is your favourite dish?", "What do you have for breakfast?", "Can you cook?", "What is your favourite fruit?", "What food don't you like?", "What is your favourite drink?"],
+      "les vacances": ["Where do you like going on holiday?", "Do you prefer the sea or the mountains?", "What did you do in your last holidays?", "Who do you go on holiday with?", "What is the weather like in your favourite holidays?", "Where would you like to go one day?"]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 104" width="360" height="104" role="img" aria-label="VirtualProf">
+  <title>VirtualProf</title>
+  <!-- Badge -->
+  <rect x="8" y="12" width="80" height="80" rx="20" fill="#14213D"/>
+  <!-- Bulle de parole -->
+  <path d="M28 34 h40 a8 8 0 0 1 8 8 v16 a8 8 0 0 1 -8 8 H46 l-10 10 v-10 h-8 a8 8 0 0 1 -8 -8 V42 a8 8 0 0 1 8 -8 Z" fill="#F6F4EF"/>
+  <!-- Ondes sonores (le prof parle) -->
+  <g stroke="#1F5BC4" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M38 46 v8"/>
+    <path d="M48 42 v16"/>
+    <path d="M58 46 v8"/>
+  </g>
+  <!-- Point d'accent doré -->
+  <circle cx="68" cy="30" r="7" fill="#F2B544"/>
+  <!-- Mot-symbole -->
+  <text x="104" y="58" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" fill="#14213D">Virtual<tspan fill="#1F5BC4">Prof</tspan></text>
+  <text x="104" y="80" font-family="'Segoe UI', Arial, sans-serif" font-size="14" letter-spacing="1.5" fill="#5B6577">ARASAKA IT · MODULE 248</text>
+</svg>
