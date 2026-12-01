@@ -49,6 +49,10 @@ pendant que l'enseignant garde la main grâce à un bilan de chaque séance.
 
 <img src="docs/03-bilan.jpg" alt="Bilan de séance pour l'enseignant" width="100%">
 
+**Curseurs** — jeu de curseurs pixel-art dessinés pour le projet (défaut, lien, saisie, désactivé, en cours)
+
+<img src="docs/06-curseurs.png" alt="Les cinq curseurs personnalisés" width="100%">
+
 ## Démarrage rapide
 
 ```bash
