@@ -78,7 +78,9 @@ réponses préécrites par thème et correction des erreurs fréquentes. Rien à
  **Comment s'en servir** → [Guide d'utilisation](09_Doc_utilisateur/Guide_utilisateur.md) (élève et enseignant·e)
  Installation et configuration → [`05_Prototype/README.md`](05_Prototype/README.md)
 
+## Architecture
 
+<img src="docs/architecture.svg" alt="Le navigateur de l'élève parle au serveur de l'école, qui seul contacte Whisper et Mistral chez Infomaniak en Suisse" width="100%">
 
 La **clé API ne quitte jamais le serveur** : le navigateur ne parle qu'à FastAPI.
 

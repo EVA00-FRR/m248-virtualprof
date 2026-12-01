@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 450" width="1080" height="450" role="img" aria-label="Architecture de VirtualProf : le navigateur de l'élève parle au serveur de l'école, qui seul contacte Whisper et Mistral chez Infomaniak en Suisse.">
+  <defs>
+    <style>
+      .t { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
+      .head { font-size: 17px; font-weight: 700; }
+      .item { font-size: 14px; fill: #14213D; }
+      .sub  { font-size: 12.5px; fill: #5B6577; }
+      .lab  { font-size: 12.5px; fill: #1F5BC4; font-weight: 600; }
+      .note { font-size: 13px; fill: #4A5568; }
+      .mono { font-family: Consolas, "Courier New", monospace; font-size: 13.5px; fill: #14213D; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1F5BC4"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="450" rx="16" fill="#F6F4EF" stroke="#DDE2EC" stroke-width="2"/>
+
+  <!-- ===================== Colonne 1 : navigateur ===================== -->
+  <rect x="30" y="40" width="250" height="288" rx="14" fill="#FFFFFF" stroke="#C9D3E6" stroke-width="2"/>
+  <path d="M30 54 a14 14 0 0 1 14-14 h222 a14 14 0 0 1 14 14 v30 h-250 z" fill="#1F5BC4"/>
+  <text class="t head" x="155" y="70" text-anchor="middle" fill="#FFFFFF">Navigateur de l'élève</text>
+  <text class="t sub" x="155" y="104" text-anchor="middle">Un simple lien, rien à installer</text>
+
+  <circle cx="54" cy="140" r="4" fill="#1F5BC4"/>
+  <text class="t item" x="68" y="145">Micro — l'élève parle</text>
+  <circle cx="54" cy="180" r="4" fill="#1F5BC4"/>
+  <text class="t item" x="68" y="185">Interface HTML, CSS, JS</text>
+  <circle cx="54" cy="220" r="4" fill="#1F5BC4"/>
+  <text class="t item" x="68" y="225">Lecture à voix haute</text>
+  <text class="t sub" x="68" y="243">(voix du navigateur)</text>
+
+  <rect x="48" y="266" width="214" height="44" rx="8" fill="#E8EDF6"/>
+  <text class="t sub" x="155" y="284" text-anchor="middle">Ne connaît jamais</text>
+  <text class="t sub" x="155" y="300" text-anchor="middle">la clé de l'IA</text>
+
+  <!-- ===================== Colonne 2 : serveur ===================== -->
+  <rect x="415" y="40" width="250" height="288" rx="14" fill="#FFFFFF" stroke="#C9D3E6" stroke-width="2"/>
+  <path d="M415 54 a14 14 0 0 1 14-14 h222 a14 14 0 0 1 14 14 v30 h-250 z" fill="#14213D"/>
+  <text class="t head" x="540" y="70" text-anchor="middle" fill="#F6F4EF">Serveur de l'école</text>
+  <text class="t sub" x="540" y="104" text-anchor="middle">Python · FastAPI</text>
+
+  <rect x="433" y="122" width="214" height="28" rx="6" fill="#E8EDF6"/>
+  <text class="t mono" x="444" y="141">POST /api/transcribe</text>
+  <rect x="433" y="156" width="214" height="28" rx="6" fill="#E8EDF6"/>
+  <text class="t mono" x="444" y="175">POST /api/chat</text>
+  <rect x="433" y="190" width="214" height="28" rx="6" fill="#E8EDF6"/>
+  <text class="t mono" x="444" y="209">POST /api/bilan</text>
+
+  <line x1="433" y1="234" x2="647" y2="234" stroke="#DDE2EC" stroke-width="2"/>
+
+  <circle cx="441" cy="256" r="4" fill="#F2B544"/>
+  <text class="t item" x="455" y="261">Consignes pédagogiques</text>
+  <text class="t sub" x="455" y="277">niveau A1–B1, une correction</text>
+  <circle cx="441" cy="300" r="4" fill="#F2B544"/>
+  <text class="t item" x="455" y="305">La clé API reste ici</text>
+
+  <!-- ===================== Colonne 3 : Infomaniak ===================== -->
+  <rect x="800" y="40" width="250" height="288" rx="14" fill="#FFFFFF" stroke="#C9D3E6" stroke-width="2"/>
+  <path d="M800 54 a14 14 0 0 1 14-14 h222 a14 14 0 0 1 14 14 v30 h-250 z" fill="#F2B544"/>
+  <text class="t head" x="925" y="70" text-anchor="middle" fill="#14213D">Infomaniak · Suisse</text>
+  <text class="t sub" x="925" y="104" text-anchor="middle">Hébergement et IA à Genève</text>
+
+  <rect x="818" y="124" width="214" height="62" rx="10" fill="#E8EDF6"/>
+  <text class="t item" x="834" y="148" font-weight="700">Whisper</text>
+  <text class="t sub" x="834" y="168">voix → texte, multilingue</text>
+
+  <rect x="818" y="198" width="214" height="62" rx="10" fill="#E8EDF6"/>
+  <text class="t item" x="834" y="222" font-weight="700">Mistral</text>
+  <text class="t sub" x="834" y="242">conversation et bilan</text>
+
+  <rect x="818" y="272" width="214" height="38" rx="8" fill="#FFF6E3" stroke="#F2B544" stroke-width="1.5"/>
+  <text class="t sub" x="925" y="296" text-anchor="middle">Les données restent en Suisse</text>
+
+  <!-- ===================== Flèches (pointes dessinées, pas de marker) ===================== -->
+  <!-- navigateur -> serveur -->
+  <text class="t lab" x="346" y="120" text-anchor="middle">audio ou</text>
+  <text class="t lab" x="346" y="136" text-anchor="middle">phrase écrite</text>
+  <line x1="290" y1="156" x2="394" y2="156" stroke="#1F5BC4" stroke-width="2.5"/>
+  <path d="M404 156 L392 150 L392 162 Z" fill="#1F5BC4"/>
+  <!-- serveur -> navigateur -->
+  <line x1="403" y1="232" x2="301" y2="232" stroke="#1F5BC4" stroke-width="2.5"/>
+  <path d="M291 232 L303 226 L303 238 Z" fill="#1F5BC4"/>
+  <text class="t lab" x="346" y="254" text-anchor="middle">réponse et</text>
+  <text class="t lab" x="346" y="270" text-anchor="middle">correction</text>
+
+  <!-- serveur -> infomaniak -->
+  <text class="t lab" x="731" y="120" text-anchor="middle">requête</text>
+  <text class="t lab" x="731" y="136" text-anchor="middle">sans nom d'élève</text>
+  <line x1="675" y1="156" x2="779" y2="156" stroke="#1F5BC4" stroke-width="2.5"/>
+  <path d="M789 156 L777 150 L777 162 Z" fill="#1F5BC4"/>
+  <!-- infomaniak -> serveur -->
+  <line x1="788" y1="232" x2="686" y2="232" stroke="#1F5BC4" stroke-width="2.5"/>
+  <path d="M676 232 L688 226 L688 238 Z" fill="#1F5BC4"/>
+  <text class="t lab" x="731" y="254" text-anchor="middle">texte transcrit</text>
+  <text class="t lab" x="731" y="270" text-anchor="middle">réponse de l'IA</text>
+
+  <!-- ===================== Notes du bas ===================== -->
+  <line x1="30" y1="362" x2="1050" y2="362" stroke="#DDE2EC" stroke-width="2"/>
+  <circle cx="44" cy="394" r="4" fill="#1F5BC4"/>
+  <text class="t note" x="58" y="399">Aucune conversation n'est enregistrée sur le serveur</text>
+  <circle cx="420" cy="394" r="4" fill="#1F5BC4"/>
+  <text class="t note" x="434" y="399">Aucun nom d'élève n'est envoyé à l'IA</text>
+  <circle cx="746" cy="394" r="4" fill="#1F5BC4"/>
+  <text class="t note" x="760" y="399">La clé API ne quitte jamais le serveur</text>
+</svg>
