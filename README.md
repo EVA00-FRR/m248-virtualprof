@@ -71,22 +71,10 @@ réponses préécrites par thème et correction des erreurs fréquentes. Rien à
 | **Réel** | `.env` rempli | Micro, transcription Whisper, vraie IA, bilan rédigé par l'IA |
 | **Secours** | l'IA ne répond pas | La séance continue avec les réponses préécrites — le cours n'est jamais bloqué |
 
-📖 **Comment s'en servir** → [Guide d'utilisation](09_Doc_utilisateur/Guide_utilisateur.md) (élève et enseignant·e)
-🔧 Installation et configuration → [`05_Prototype/README.md`](05_Prototype/README.md)
+ **Comment s'en servir** → [Guide d'utilisation](09_Doc_utilisateur/Guide_utilisateur.md) (élève et enseignant·e)
+ Installation et configuration → [`05_Prototype/README.md`](05_Prototype/README.md)
 
-## Architecture
 
-```
-Navigateur                    Serveur FastAPI              Infomaniak (Suisse)
-───────────                   ───────────────              ───────────────────
-micro ──audio──────────────►  /api/transcribe  ─────────►  Whisper
-                                                               │
-texte ◄───────────────────────────────────────────────────────┘
-     └──phrase───────────►    /api/chat        ─────────►  Mistral
-                              (consignes, niveau)              │
-voix du navigateur ◄──────────────────────────────────────────┘
-     fin de séance ───────►   /api/bilan       ─────────►  bilan enseignant
-```
 
 La **clé API ne quitte jamais le serveur** : le navigateur ne parle qu'à FastAPI.
 
