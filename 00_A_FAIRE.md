@@ -86,6 +86,17 @@ présentez le `.pptx`, mais pratique pour travailler à plusieurs.
   puis http://localhost:8000), écran déjà partagé.
 - Le mode démo fonctionne **sans clé API et sans internet** : c'est ce mode qu'il faut
   utiliser pour la présentation, il ne peut pas tomber en panne devant le jury.
+- **Installer la voix sur la machine qui présentera.** Les modèles Piper ne sont pas dans
+  le dépôt (250 Mo). Sans eux, la démo utilise la voix du navigateur, beaucoup moins jolie :
+
+  ```
+  cd 05_Prototype
+  python -m pip install -r requirements-voix.txt
+  python telecharger_voix.py
+  ```
+
+  Puis faire parler VirtualProf une fois avant le pitch : le premier chargement prend
+  2 secondes, les suivants sont instantanés.
 
 Les 5 étapes exactes de la manipulation sont écrites dans le script du pitch, diapo 4.
 
