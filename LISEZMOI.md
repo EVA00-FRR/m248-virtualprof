@@ -6,6 +6,7 @@ Réponse à l'appel d'offres du DIP : une solution web avec de l'IA pour l'écol
 
 | Dossier | Contenu |
 |---|---|
+| `00_A_FAIRE.md` | Ce qui reste à faire avant le rendu, par ordre d'importance |
 | `01_Cours` | Supports du cours : slides du jour 2, lecture « Choisir les cas d'application », article sur le MVP |
 | `02_Probleme` | QQOQCP (`Idée.xlsx`) et questions « Comment pourrions-nous… ? » |
 | `03_Idees_et_choix` | Étape 5 : les 4 idées formalisées, puis la matrice bénéfice/coût et le choix de VirtualProf |
@@ -25,6 +26,6 @@ Ils sont privés : il faut les partager depuis le menu Partager pour que le grou
 
 ## Reste à faire
 
-- Ajouter une source chiffrée sur la baisse du niveau en langues (rapport et notes de la slide 2).
-- Tester le prototype avec une vraie clé Infomaniak (fichier `05_Prototype/.env`).
-- Calculer le coût réel d'une séance de 45 minutes pour une classe.
+Tout est dans [`00_A_FAIRE.md`](00_A_FAIRE.md) : les deux points indispensables (les noms sur
+la page de garde, les prénoms dans la répartition du pitch), puis ce qui est recommandé et
+ce qui est optionnel.
