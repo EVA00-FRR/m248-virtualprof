@@ -68,7 +68,7 @@ server.py             serveur FastAPI (API, règles du professeur virtuel, modes
 demo_scenarios.json   réponses préécrites par langue et par thème
 static/index.html     interface élève
 static/app.js         micro, conversation, synthèse vocale, bilan
-static/style.css      mise en forme (clair / sombre, impression)
+static/style.css      mise en forme (palette claire, version imprimable)
 static/logo.svg       logo VirtualProf
 static/login-bg.webp  image de fond de l'écran de connexion (à remplacer par une image libre de droits avant diffusion)
 static/login-bg.svg   fond de secours (dessin original, libre de droits) — non utilisé par défaut

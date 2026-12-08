@@ -1,24 +1,22 @@
+/* Palette claire et chaude : fond crème, cartes blanches, le bleu réservé
+   aux boutons et aux liens. Pas de thème sombre : l'écran doit rester le même,
+   et accueillant, quel que soit le réglage de Windows. (Pour remettre un thème
+   sombre, rajouter un bloc @media (prefers-color-scheme: dark) ici.) */
 :root {
-  --bg: #f4f6fb;
+  color-scheme: light;
+  --bg: #faf7f2;
   --card: #ffffff;
-  --ink: #1b2433;
-  --muted: #5b6577;
-  --line: #dde2ec;
-  --brand: #2346a8;
+  --ink: #2b3240;
+  --muted: #6e7686;
+  --line: #e6e1d9;
+  --brand: #2f6fe0;
   --brand-ink: #ffffff;
-  --prof: #eef2fd;
-  --eleve: #2346a8;
-  --corr-bg: #fff6e0;
+  --prof: #f2f4f8;
+  --eleve: #deeafb;
+  --corr-bg: #fff7e6;
   --corr-line: #e0a526;
   --rec: #c62f3a;
   --radius: 14px;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #11151d; --card: #1a202b; --ink: #e8ecf3; --muted: #a3adbf; --line: #2c3442;
-    --brand: #6f8ff0; --brand-ink: #0d1220; --prof: #232c3d; --eleve: #3d5fc9;
-    --corr-bg: #3a2f16; --corr-line: #d9a63a; --rec: #ef5a64;
-  }
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -43,7 +41,7 @@ body {
 }
 .brand { display: flex; align-items: center; gap: 12px; }
 .logo {
-  width: 42px; height: 42px; border-radius: 12px; background: var(--brand); color: var(--brand-ink);
+  width: 42px; height: 42px; border-radius: 12px; background: var(--eleve); color: var(--brand);
   display: grid; place-items: center; font-weight: 800; letter-spacing: .5px;
 }
 h1 { margin: 0; font-size: 1.25rem; }
@@ -77,7 +75,7 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 }
 .msg { max-width: 85%; padding: 10px 14px; border-radius: 14px; }
 .msg.prof { align-self: flex-start; background: var(--prof); border-bottom-left-radius: 4px; }
-.msg.eleve { align-self: flex-end; background: var(--eleve); color: #fff; border-bottom-right-radius: 4px; }
+.msg.eleve { align-self: flex-end; background: var(--eleve); border-bottom-right-radius: 4px; }
 .who { display: block; font-size: .75rem; font-weight: 700; opacity: .75; margin-bottom: 2px; }
 .speak {
   display: block; margin-top: 6px; min-height: 0; padding: 2px 8px; font-size: .8rem; background: transparent;
@@ -119,23 +117,20 @@ footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 16p
 .user { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: .9rem; }
 button.small { min-height: 32px; padding: 4px 10px; font-size: .85rem; }
 .lead { margin: 0 0 14px; color: var(--muted); }
-.login-card { text-align: center; box-shadow: 0 18px 50px rgba(20, 33, 61, .28); }
+.login-card { text-align: center; box-shadow: 0 14px 40px rgba(43, 50, 64, .18); }
 .login-card h2, .login-card .lead, .login-card .comptes, .login-card .hint, .login-card .status { text-align: left; }
-.login-logo {
-  display: block; height: 52px; width: auto; margin: 4px auto 12px;
-  background: #F6F4EF; border-radius: 12px; padding: 10px 18px;
-}
+.login-logo { display: block; height: 52px; width: auto; margin: 4px auto 12px; }
 .badge-maquette {
   display: inline-block; font-size: .78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
   background: var(--corr-bg); border: 1px solid var(--corr-line); margin-bottom: 8px;
 }
 .id-header {
   display: flex; align-items: center; gap: 12px;
-  background: linear-gradient(90deg, #14213D, #1F5BC4);
-  border-radius: 10px; padding: 10px 14px; margin-bottom: 14px;
+  background: var(--card); border-bottom: 3px solid var(--corr-line);
+  padding: 4px 2px 10px; margin-bottom: 14px;
 }
-.id-logo { height: 38px; width: auto; background: #F6F4EF; border-radius: 8px; padding: 6px 10px; }
-.id-title { color: #fff; font-weight: 800; font-size: 1.1rem; letter-spacing: 1px; text-transform: uppercase; }
+.id-logo { height: 38px; width: auto; }
+.id-title { color: var(--ink); font-weight: 800; font-size: 1.05rem; letter-spacing: 1px; text-transform: uppercase; }
 .id-links { display: flex; flex-wrap: wrap; gap: 6px 18px; text-align: left; margin: 10px 0 4px; font-size: .88rem; }
 .id-links a { color: var(--brand); text-decoration: none; }
 .id-links a:hover, .id-links a:focus-visible { text-decoration: underline; }
