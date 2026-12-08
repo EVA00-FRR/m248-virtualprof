@@ -52,7 +52,21 @@ PRODUCT_ID = os.getenv("INFOMANIAK_PRODUCT_ID", "")
 BASE_URL = os.getenv("INFOMANIAK_BASE_URL", "https://api.infomaniak.com").rstrip("/")
 MODEL = os.getenv("INFOMANIAK_MODEL", "")          # vide = choisi automatiquement
 STT_MODEL = os.getenv("INFOMANIAK_STT_MODEL", "whisper")
-DEMO = not (API_KEY and PRODUCT_ID)
+
+# Mode secondaire : n'importe quel service « compatible OpenAI » (Groq, OpenRouter,
+# Mistral AI…). Beaucoup offrent un palier gratuit, ce qui permet de montrer une
+# vraie IA sans compte Infomaniak payant. Les données sortent alors de Suisse :
+# à réserver aux essais et à la démonstration, jamais à une classe réelle.
+OPENAI_BASE_URL = os.getenv("OPENAI_BASE_URL", "").rstrip("/")
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "")
+OPENAI_STT_MODEL = os.getenv("OPENAI_STT_MODEL", "")   # vide = pas de micro dans ce mode
+
+INFOMANIAK = bool(API_KEY and PRODUCT_ID)
+AUTRE_API = bool(OPENAI_BASE_URL and OPENAI_API_KEY and OPENAI_MODEL) and not INFOMANIAK
+DEMO = not INFOMANIAK and not AUTRE_API
+MODE = "réel" if INFOMANIAK else ("api" if AUTRE_API else "démo")
+MICRO = INFOMANIAK or (AUTRE_API and bool(OPENAI_STT_MODEL))
 
 LANGUES = {
     "fr": {"nom": "français", "voix": "fr-FR"},
@@ -149,7 +163,40 @@ async def choose_model(client: httpx.AsyncClient) -> str:
     return MODEL
 
 
+async def llm_autre_api(messages: list, json_mode: bool, max_tokens: int) -> str:
+    """Mode api : un service compatible OpenAI, appelé avec sa propre clé."""
+    body = {"model": OPENAI_MODEL, "messages": messages,
+            "temperature": 0.4, "max_tokens": max_tokens}
+    if json_mode:
+        body["response_format"] = {"type": "json_object"}
+    async with httpx.AsyncClient(timeout=60) as client:
+        r = await client.post(f"{OPENAI_BASE_URL}/chat/completions",
+                              headers={"Authorization": f"Bearer {OPENAI_API_KEY}"}, json=body)
+        if r.status_code >= 400:
+            raise HTTPException(502, f"Erreur du modèle ({r.status_code}) : {r.text[:300]}")
+        return r.json()["choices"][0]["message"]["content"].strip()
+
+
+async def transcribe_autre_api(data: bytes, filename: str, langue: str) -> str:
+    """Transcription compatible OpenAI : une seule requête, le texte revient directement.
+
+    Plus simple que la route d'Infomaniak, qui est asynchrone (voir plus bas).
+    """
+    async with httpx.AsyncClient(timeout=60) as client:
+        r = await client.post(
+            f"{OPENAI_BASE_URL}/audio/transcriptions",
+            headers={"Authorization": f"Bearer {OPENAI_API_KEY}"},
+            files={"file": (filename, data, "audio/webm")},
+            data={"model": OPENAI_STT_MODEL, "language": langue, "response_format": "text"},
+        )
+        if r.status_code >= 400:
+            raise HTTPException(502, f"Erreur de transcription ({r.status_code}) : {r.text[:300]}")
+        return r.text.strip()
+
+
 async def llm(messages: list, json_mode: bool = False, max_tokens: int = 400) -> str:
+    if AUTRE_API:
+        return await llm_autre_api(messages, json_mode, max_tokens)
     async with httpx.AsyncClient(timeout=60) as client:
         body = {"model": await choose_model(client), "messages": messages,
                 "temperature": 0.4, "max_tokens": max_tokens}
@@ -326,7 +373,8 @@ def check(req: ChatRequest) -> None:
 
 @app.get("/api/config")
 def config():
-    return {"demo": DEMO, "langues": LANGUES, "niveaux": list(NIVEAUX), "themes": THEMES,
+    return {"demo": DEMO, "mode": MODE, "micro": MICRO, "modele": OPENAI_MODEL if AUTRE_API else "",
+            "langues": LANGUES, "niveaux": list(NIVEAUX), "themes": THEMES,
             "voix_serveur": voix_disponibles()}
 
 
@@ -425,14 +473,16 @@ async def chat(req: ChatRequest, user: dict = Depends(utilisateur)):
 
 @app.post("/api/transcribe")
 async def transcribe(audio: UploadFile = File(...), langue: str = Form("fr"), user: dict = Depends(utilisateur)):
-    if DEMO:
-        raise HTTPException(503, "Mode démo : la transcription vocale nécessite une clé API Infomaniak. Écris ta phrase.")
+    if not MICRO:
+        raise HTTPException(503, f"Mode {MODE} : la transcription vocale nécessite une clé API Infomaniak. Écris ta phrase.")
     if langue not in LANGUES:
         raise HTTPException(400, "Langue inconnue.")
     data = await audio.read()
     if len(data) > 10 * 1024 * 1024:
         raise HTTPException(413, "Enregistrement trop long.")
-    text = await transcribe_audio(data, audio.filename or "eleve.webm", langue)
+    nom = audio.filename or "eleve.webm"
+    text = (await transcribe_autre_api(data, nom, langue) if AUTRE_API
+            else await transcribe_audio(data, nom, langue))
     return {"texte": text}
 
 
@@ -530,5 +580,10 @@ def index():
 
 if __name__ == "__main__":
     import uvicorn
-    print("[VirtualProf] mode", "DÉMO (pas de clé API)" if DEMO else "RÉEL (Infomaniak)")
+    print("[VirtualProf] mode", {
+        "réel": "RÉEL (Infomaniak)",
+        "api": f"API {OPENAI_BASE_URL} · modèle {OPENAI_MODEL}"
+               + (f" · micro {OPENAI_STT_MODEL}" if MICRO else " · pas de micro"),
+        "démo": "DÉMO (pas de clé API)",
+    }[MODE])
     uvicorn.run(app, host="127.0.0.1", port=int(os.getenv("PORT", "8000")))

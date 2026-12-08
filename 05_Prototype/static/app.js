@@ -49,7 +49,7 @@ const pluriel = (nb) => (nb > 1 ? "s" : "");
 
 function setBusy(busy) {
   state.busy = busy;
-  $("btn-mic").disabled = busy || state.config.demo;
+  $("btn-mic").disabled = busy || !state.config.micro;
   document.querySelector("#form-text button").disabled = busy;
   $("btn-end").disabled = busy;
 }
@@ -422,7 +422,7 @@ async function signOut(message) {
 const isRecording = () => mic.recorder && mic.recorder.state === "recording";
 
 async function startRecording() {
-  if (isRecording() || mic.starting || state.busy || state.config.demo) return;
+  if (isRecording() || mic.starting || state.busy || !state.config.micro) return;
   mic.starting = true; mic.stopWanted = false;
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -507,9 +507,15 @@ function fill(select, items) {
   if (c.demo) {
     $("mode").hidden = false;
     $("mode").textContent = "Mode démo — réponses préécrites par thème";
-    $("btn-mic").title = "Le micro nécessite une clé API Infomaniak (voir README).";
     $("mic-hint").textContent = "Mode démo : écris ta phrase. Essaie une erreur, par exemple « je suis 12 ans ».";
+  } else if (c.mode === "api") {
+    $("mode").hidden = false;
+    $("mode").textContent = `Mode api — ${c.modele}`;
+    if (!c.micro) $("mic-hint").textContent = "Cette API ne transcrit pas la voix : écris ta phrase.";
   }
+  // Sans micro (démo et local), le bouton « Parler » reste visible mais désactivé :
+  // l'élève voit que la fonction existe, et l'infobulle dit pourquoi elle dort.
+  if (!c.micro) $("btn-mic").title = "Le micro nécessite une clé API Infomaniak (voir README).";
   if (!("MediaRecorder" in window)) $("btn-mic").hidden = true;
   // La case « Lire à voix haute » ne sert que si une voix existe quelque part.
   if (!("speechSynthesis" in window) && !c.voix_serveur.length) $("voice-toggle").hidden = true;

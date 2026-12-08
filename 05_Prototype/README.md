@@ -35,13 +35,14 @@ Prérequis : Python 3.10 ou plus récent.
   python server.py
   ```
 
-### Les trois modes
+### Les quatre modes
 
 | Mode | Quand | Ce qui marche |
 |---|---|---|
 | **Démo** | pas de fichier `.env` | Conversation écrite avec des **réponses préécrites par thème et par langue** : 6 questions par thème, une réaction à chaque réponse, puis un message de fin. Corrections automatiques d'erreurs fréquentes (ex. « je suis 12 ans », « Ich habe gegangen ») et astuce si la réponse est trop courte. Bilan simple avec une piste de travail. Pratique pour répéter le pitch. |
 | **Réel** | `.env` rempli | Micro + transcription, vraie IA, corrections, bilan rédigé par l'IA. |
-| **Secours** | mode réel, mais l'IA ne répond pas (pas de réseau, crédits épuisés, panne) | La séance continue avec les réponses préécrites du mode démo. Un message l'indique à l'élève et la console affiche l'erreur. |
+| **Api** | pas de clé Infomaniak, mais `OPENAI_BASE_URL`, `OPENAI_API_KEY` et `OPENAI_MODEL` remplis dans `.env` | Vraie IA, chez un autre service **compatible OpenAI** (Groq, Mistral AI, OpenRouter…), dont beaucoup ont un palier gratuit. Le micro marche si le service transcrit aussi (`OPENAI_STT_MODEL`, ex. `whisper-large-v3` chez Groq) ; sinon l'élève écrit. ⚠️ Les données sortent de Suisse : pour les essais et la démo, pas pour une classe. |
+| **Secours** | mode réel ou local, mais l'IA ne répond pas (pas de réseau, crédits épuisés, panne) | La séance continue avec les réponses préécrites du mode démo. Un message l'indique à l'élève et la console affiche l'erreur. |
 
 ### Modifier les réponses préécrites
 
