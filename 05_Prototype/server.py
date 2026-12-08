@@ -19,6 +19,7 @@ import asyncio
 import io
 import json
 import os
+import random
 import re
 import secrets
 import time
@@ -286,6 +287,17 @@ def scripted_reply(langue: str, theme: str, messages: list) -> dict:
     return {"reponse": texte, "correction": demo_correction(langue, messages[-1].content)}
 
 
+async def attente_demo() -> None:
+    """Temps de réflexion imité, en mode démo seulement.
+
+    Les réponses préécrites arrivent en zéro seconde : la bulle « VirtualProf
+    réfléchit… » n'a pas le temps de s'afficher et le bilan annonce « 0,0 s »,
+    ce qui ressemble à une panne plutôt qu'à une séance. On attend donc à peu
+    près ce que met le vrai modèle. En mode réel, l'attente est la vraie.
+    """
+    await asyncio.sleep(random.uniform(0.7, 1.3))
+
+
 def secours(reply: dict, erreur: Exception) -> dict:
     """Mode secours : l'IA ne répond pas (réseau, crédits, panne) → on garde la séance en vie."""
     print(f"[VirtualProf] IA indisponible, réponse préécrite utilisée : {erreur}")
@@ -383,6 +395,7 @@ async def start(req: ChatRequest, user: dict = Depends(utilisateur)):
     if req.langue in voix_disponibles() and req.langue not in _voix_chargees:
         asyncio.create_task(asyncio.to_thread(charger_voix, req.langue))
     if DEMO:
+        await attente_demo()
         return scripted_start(req.langue, req.theme)
     try:
         raw = await llm([{"role": "system", "content": system_prompt(req.langue, req.niveau, req.theme)},
@@ -399,6 +412,7 @@ async def chat(req: ChatRequest, user: dict = Depends(utilisateur)):
     if not req.messages or req.messages[-1].role != "user":
         raise HTTPException(400, "Le dernier message doit venir de l'élève.")
     if DEMO:
+        await attente_demo()
         return scripted_reply(req.langue, req.theme, req.messages)
     history = [{"role": m.role, "content": m.content[:1000]} for m in req.messages[-20:]]
     try:
@@ -467,15 +481,24 @@ async def bilan(req: BilanRequest, user: dict = Depends(utilisateur)):
     return {"bilan": texte}
 
 
+def pluriel(nb: int) -> str:
+    """« s » quand il y en a plusieurs : écrit « 1 prise », « 3 prises », pas « 3 prise(s) ».
+
+    En français, zéro reste au singulier (« 0 erreur »).
+    """
+    return "s" if nb > 1 else ""
+
+
 def bilan_simple(req: BilanRequest, nb: int) -> str:
     """Bilan sans IA : chiffres de la séance, erreurs relevées et une piste de travail."""
     erreurs = [c for c in req.corrections if not c.startswith("Astuce")]
     astuces = len(req.corrections) - len(erreurs)
-    lignes = [f"Séance de {nb} prise(s) de parole en {LANGUES[req.langue]['nom']} "
+    lignes = [f"Séance de {nb} prise{pluriel(nb)} de parole en {LANGUES[req.langue]['nom']} "
               f"(niveau {req.niveau}, thème « {req.theme} »).", "", "Points relevés :"]
     lignes += [f"- {c}" for c in erreurs] or ["- Aucune erreur relevée pendant cette séance."]
     if astuces:
-        lignes.append(f"- {astuces} réponse(s) très courte(s) : encourager les phrases complètes.")
+        lignes.append(f"- {astuces} réponse{pluriel(astuces)} très courte{pluriel(astuces)} : "
+                      "encourager les phrases complètes.")
     if nb < 3:
         piste = "faire une séance plus longue (au moins 5 prises de parole) pour avoir un bilan utile."
     elif erreurs:

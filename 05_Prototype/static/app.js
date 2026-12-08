@@ -41,6 +41,9 @@ const setStatus = (t) => { $("status").textContent = t || ""; };
 const payload = () => ({ langue: state.langue, niveau: state.niveau, theme: state.theme, messages: state.messages });
 const secondes = (ms) => (ms / 1000).toFixed(1).replace(".", ",");
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+// « s » quand il y en a plusieurs : « 1 prise », « 3 prises », pas « 3 prise(s) ».
+// En français, zéro reste au singulier (« 0 erreur »).
+const pluriel = (nb) => (nb > 1 ? "s" : "");
 
 function setBusy(busy) {
   state.busy = busy;
@@ -305,7 +308,8 @@ function renderDashboard() {
     const quand = new Date(b.date).toLocaleString("fr-CH", { dateStyle: "short", timeStyle: "short" });
     s.textContent = `${b.eleve} · ${state.config.langues[b.langue].nom} ${b.niveau} · ${b.theme} `;
     const meta = document.createElement("span");
-    meta.textContent = `— ${quand}, ${b.tours} prise(s) de parole, ${b.corrections} erreur(s)`;
+    meta.textContent = `— ${quand}, ${b.tours} prise${pluriel(b.tours)} de parole, `
+      + `${b.corrections} erreur${pluriel(b.corrections)}`;
     s.append(meta);
     const pre = document.createElement("pre");
     pre.textContent = `${b.stats}\n\n${b.bilan}`;
