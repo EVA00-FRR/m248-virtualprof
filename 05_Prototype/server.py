@@ -163,6 +163,25 @@ async def choose_model(client: httpx.AsyncClient) -> str:
     return MODEL
 
 
+# Codes qui veulent dire « réessaie plus tard » : trop de requêtes, serveur saturé
+# ou en panne passagère. Les paliers gratuits répondent souvent 503 aux heures de
+# pointe ; un deuxième essai suffit presque toujours. Les autres codes (clé fausse,
+# modèle inconnu, requête invalide) ne se réparent pas tout seuls : inutile d'insister.
+REESSAI_STATUTS = {429, 500, 502, 503, 504}
+REESSAIS = 2                  # un premier essai, puis 2 de plus au maximum
+ATTENTE_REESSAI = 1.5         # secondes entre deux essais
+
+
+async def post_avec_reessai(client: httpx.AsyncClient, url: str, **kw) -> httpx.Response:
+    for essai in range(REESSAIS + 1):
+        r = await client.post(url, **kw)
+        if r.status_code not in REESSAI_STATUTS or essai == REESSAIS:
+            return r
+        print(f"[VirtualProf] service saturé ({r.status_code}), nouvel essai dans {ATTENTE_REESSAI} s")
+        await asyncio.sleep(ATTENTE_REESSAI)
+    return r                  # inatteignable, mais explicite pour le lecteur
+
+
 async def llm_autre_api(messages: list, json_mode: bool, max_tokens: int) -> str:
     """Mode api : un service compatible OpenAI, appelé avec sa propre clé."""
     body = {"model": OPENAI_MODEL, "messages": messages,
@@ -170,8 +189,8 @@ async def llm_autre_api(messages: list, json_mode: bool, max_tokens: int) -> str
     if json_mode:
         body["response_format"] = {"type": "json_object"}
     async with httpx.AsyncClient(timeout=60) as client:
-        r = await client.post(f"{OPENAI_BASE_URL}/chat/completions",
-                              headers={"Authorization": f"Bearer {OPENAI_API_KEY}"}, json=body)
+        r = await post_avec_reessai(client, f"{OPENAI_BASE_URL}/chat/completions",
+                                    headers={"Authorization": f"Bearer {OPENAI_API_KEY}"}, json=body)
         if r.status_code >= 400:
             raise HTTPException(502, f"Erreur du modèle ({r.status_code}) : {r.text[:300]}")
         return r.json()["choices"][0]["message"]["content"].strip()
@@ -202,8 +221,8 @@ async def llm(messages: list, json_mode: bool = False, max_tokens: int = 400) ->
                 "temperature": 0.4, "max_tokens": max_tokens}
         if json_mode:
             body["response_format"] = {"type": "json_object"}
-        r = await client.post(f"{BASE_URL}/2/ai/{PRODUCT_ID}/openai/v1/chat/completions",
-                              headers=headers(), json=body)
+        r = await post_avec_reessai(client, f"{BASE_URL}/2/ai/{PRODUCT_ID}/openai/v1/chat/completions",
+                                    headers=headers(), json=body)
         if r.status_code >= 400:
             raise HTTPException(502, f"Erreur du modèle de langage ({r.status_code}) : {r.text[:300]}")
         return r.json()["choices"][0]["message"]["content"].strip()
