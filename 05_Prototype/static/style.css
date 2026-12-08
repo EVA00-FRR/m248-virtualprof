@@ -158,6 +158,15 @@ button.small { min-height: 32px; padding: 4px 10px; font-size: .85rem; }
 .dash-item summary span { color: var(--muted); font-weight: 500; }
 .dash-item pre { margin: 0; padding: 0 14px 14px; white-space: pre-wrap; font-family: inherit; }
 .empty { color: var(--muted); font-style: italic; }
+/* Déroulement de la séance, sous le bilan : mêmes couleurs que la conversation
+   de l'élève, mais tout aligné à gauche pour que ça se lise comme un compte rendu. */
+.echange-bloc { padding: 0 14px 14px; }
+.echange-bloc h3 { margin: 0 0 8px; font-size: .95rem; }
+.echange { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.msg-ech { padding: 8px 12px; border-radius: 10px; font-size: .92rem; }
+.msg-ech.ech-prof { background: var(--prof); }
+.msg-ech.ech-eleve { background: var(--eleve); }
+.msg-ech.ech-correction { background: var(--corr-bg); border-left: 4px solid var(--corr-line); }
 .sent { margin: 0 0 12px; padding: 8px 12px; border-radius: 10px; background: var(--prof); font-size: .9rem; }
 @media print {
   .topbar, footer, #login, #dashboard, #setup, #session, .report-actions, #report-sent { display: none !important; }

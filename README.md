@@ -49,6 +49,10 @@ pendant que l'enseignant garde la main grâce à un bilan de chaque séance.
 
 <img src="docs/03-bilan.jpg" alt="Bilan de séance pour l'enseignant" width="100%">
 
+**Tableau de bord** — l'enseignant·e relit tout l'échange : les questions de VirtualProf, les réponses de l'élève et les corrections
+
+<img src="docs/06-echange.jpg" alt="Déroulement complet d'une séance dans le tableau de bord de l'enseignant" width="100%">
+
 ## Démarrage rapide
 
 ```bash

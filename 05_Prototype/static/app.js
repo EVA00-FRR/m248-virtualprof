@@ -3,7 +3,9 @@ const $ = (id) => document.getElementById(id);
 const MAX_RECORD_S = 30;
 const state = {
   config: null, langue: "fr", niveau: "A1", theme: "",
-  messages: [], corrections: [], latencies: [], startedAt: 0, busy: false,
+  // echange : la séance telle qu'elle s'est affichée (questions, réponses et
+  // corrections dans l'ordre), pour que l'enseignant·e puisse la relire.
+  messages: [], corrections: [], echange: [], latencies: [], startedAt: 0, busy: false,
   jeton: "", user: null,
 };
 const SECTIONS = ["login", "dashboard", "setup", "session", "report"];
@@ -168,8 +170,13 @@ async function handleReply(promise, t0 = performance.now()) {
     const ms = performance.now() - t0;
     state.latencies.push(ms);
     showTyping(false);
-    if (r.correction) { addCorrection(r.correction); state.corrections.push(r.correction); }
+    if (r.correction) {
+      addCorrection(r.correction);
+      state.corrections.push(r.correction);
+      state.echange.push({ qui: "correction", texte: r.correction });
+    }
     state.messages.push({ role: "assistant", content: r.reponse });
+    state.echange.push({ qui: "prof", texte: r.reponse });
     addBubble("assistant", r.reponse);
     speak(r.reponse);
     setStatus(r.secours
@@ -186,6 +193,7 @@ async function sendStudent(text, t0) {
   if (!text || state.busy) return;
   setBusy(true);
   state.messages.push({ role: "user", content: text });
+  state.echange.push({ qui: "eleve", texte: text });
   addBubble("user", text);
   await handleReply(api("/api/chat", payload()), t0);
   setBusy(false);
@@ -193,7 +201,8 @@ async function sendStudent(text, t0) {
 
 async function startSession() {
   state.langue = $("langue").value; state.niveau = $("niveau").value; state.theme = $("theme").value;
-  state.messages = []; state.corrections = []; state.latencies = []; state.startedAt = Date.now();
+  state.messages = []; state.corrections = []; state.echange = [];
+  state.latencies = []; state.startedAt = Date.now();
   $("chat").innerHTML = "";
   $("session-title").textContent =
     `Conversation en ${state.config.langues[state.langue].nom} · ${state.niveau} · ${state.theme}`;
@@ -270,9 +279,42 @@ function saveBilan(statsText, texte) {
     langue: state.langue, niveau: state.niveau, theme: state.theme,
     tours: state.messages.filter((m) => m.role === "user").length,
     corrections: state.corrections.filter((c) => !c.startsWith("Astuce")).length,
-    stats: statsText, bilan: texte,
+    stats: statsText, bilan: texte, echange: state.echange,
   });
   store.set("localStorage", BILANS_KEY, bilans.slice(0, 100));
+}
+
+// L'échange complet sous le bilan : l'enseignant·e voit les questions posées
+// par VirtualProf, ce que l'élève a répondu et les corrections, dans l'ordre.
+function echangeElement(b) {
+  const bloc = document.createElement("div");
+  bloc.className = "echange-bloc";
+  const titre = document.createElement("h3");
+  titre.textContent = "Déroulement de la séance";
+  bloc.append(titre);
+  if (!b.echange?.length) {
+    const p = document.createElement("p");
+    p.className = "hint";
+    p.textContent = "Séance enregistrée avant cette version : seul le bilan est disponible.";
+    bloc.append(p);
+    return bloc;
+  }
+  const liste = document.createElement("ol");
+  liste.className = "echange";
+  const nom = { prof: "VirtualProf", eleve: b.eleve, correction: "Correction" };
+  for (const ligne of b.echange) {
+    const li = document.createElement("li");
+    // ech- : préfixe propre au tableau de bord, pour ne pas hériter du placement
+    // des bulles de la conversation (alignées à droite pour l'élève).
+    li.className = `msg-ech ech-${ligne.qui}`;
+    const qui = document.createElement("span");
+    qui.className = "who";
+    qui.textContent = nom[ligne.qui] || ligne.qui;
+    li.append(qui, document.createTextNode(ligne.texte));
+    liste.append(li);
+  }
+  bloc.append(liste);
+  return bloc;
 }
 
 function renderDashboard() {
@@ -313,7 +355,7 @@ function renderDashboard() {
     s.append(meta);
     const pre = document.createElement("pre");
     pre.textContent = `${b.stats}\n\n${b.bilan}`;
-    d.append(s, pre);
+    d.append(s, pre, echangeElement(b));
     $("dash-list").append(d);
   }
   show("dashboard");
