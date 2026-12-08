@@ -15,7 +15,21 @@ Pour régénérer un PDF ou un .pptx depuis le deck en ligne : l'ouvrir (lien ci
 ## Déroulé et durée
 
 9 diapositives. Compter environ **1 à 1 min 30 par diapo** (hors démo) → environ **10 à 12 minutes** avec la démonstration.
-On peut se répartir les diapos entre les membres du groupe.
+
+## Répartition entre les membres
+
+L'évaluation demande que le pitch soit **réparti équitablement**. Voici un découpage à trois, avec un temps de parole proche pour chacun. Écrire les prénoms dans la première colonne avant de répéter.
+
+| Qui | Diapos | Contenu | Durée visée |
+|---|---|---|---|
+| … | 1, 2, 3 | Présentation du groupe, le problème, la solution | ≈ 3 min 30 |
+| … | 4 | Comment ça marche **et la démonstration en direct** | ≈ 4 min |
+| … | 5, 6, 7, 8, 9 | Le choix, les données, les technologies, la suite, la demande | ≈ 4 min |
+
+À deux : le premier prend les diapos 1 à 4 avec la démo, le second les diapos 5 à 9.
+À quatre : couper la dernière ligne en deux (diapos 5–6, puis 7–9).
+
+Celui ou celle qui fait la démonstration la lance **avant** de commencer à parler : le serveur doit déjà tourner et l'écran être partagé.
 
 ---
 
