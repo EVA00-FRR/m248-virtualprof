@@ -86,7 +86,7 @@ La **clé API ne quitte jamais le serveur** : le navigateur ne parle qu'à FastA
 |---|---|---|
 | Voix → texte | Whisper (Infomaniak) | Référence en transcription multilingue |
 | Conversation | Mistral (Infomaniak) | IA européenne, traitement en Suisse |
-| Texte → voix | Web Speech API | Gratuite, sans installation |
+| Texte → voix | Piper (sur le serveur) | Libre, gratuite, même voix sur tous les postes ; la voix du navigateur reste en secours |
 | Interface | HTML, CSS, JavaScript | Un simple lien sur les portables de l'école |
 | Serveur | Python, FastAPI | Protège la clé et applique les consignes pédagogiques |
 

@@ -46,7 +46,7 @@ Le constat de départ, c'est la baisse du niveau en langues, surtout à l'oral. 
 VirtualProf fait trois choses. Il fait parler l'élève, à voix haute, dans la langue qu'il apprend. Il s'adapte à son niveau et corrige une erreur à la fois, sans le décourager. Et il donne à l'enseignant un bilan de la séance : l'enseignant reste au centre, VirtualProf l'aide.
 
 ### 4. Comment ça marche + DÉMONSTRATION
-Voici le parcours d'une phrase. L'élève parle, Whisper transcrit, le modèle de langage répond à son niveau avec une correction, puis la réponse est lue à voix haute. Si l'IA ne répond pas, la séance continue avec des réponses préparées : le cours n'est jamais bloqué. Passons à la démonstration.
+Voici le parcours d'une phrase. L'élève parle, Whisper transcrit, le modèle de langage répond à son niveau avec une correction, puis la réponse est lue à voix haute par une voix qui tourne sur notre serveur — donc la même prononciation pour tous les élèves, quel que soit leur poste. Si l'IA ne répond pas, la séance continue avec des réponses préparées : le cours n'est jamais bloqué. Passons à la démonstration.
 
 **Manipulation (démo live) :**
 1. Lancer `lancer.bat`, ouvrir http://localhost:8000.

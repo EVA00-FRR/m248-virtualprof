@@ -49,7 +49,39 @@ function setBusy(busy) {
   $("btn-end").disabled = busy;
 }
 
-// ---------- synthèse vocale (Web Speech API du navigateur) ----------
+// ---------- synthèse vocale ----------
+// Deux voix possibles, dans cet ordre :
+//   1. la voix du serveur (Piper) : la même prononciation sur tous les postes ;
+//   2. la voix du navigateur, si le serveur n'a pas de modèle pour cette langue.
+// Le repli est automatique : si le serveur ne répond pas, la séance continue.
+let audioServeur = null;
+let voixSeq = 0;        // numéro de la demande en cours : la dernière gagne
+
+function stopVoix() {
+  speechSynthesis?.cancel();
+  voixSeq += 1;
+  if (audioServeur) {
+    audioServeur.pause();
+    URL.revokeObjectURL(audioServeur.src);
+    audioServeur = null;
+  }
+}
+
+async function voixServeur(text, seq) {
+  const res = await fetch("/api/voix", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${state.jeton}` },
+    body: JSON.stringify({ texte: text, langue: state.langue, niveau: state.niveau }),
+  });
+  if (!res.ok) throw new Error(`voix du serveur indisponible (${res.status})`);
+  const url = URL.createObjectURL(await res.blob());
+  if (seq !== voixSeq) { URL.revokeObjectURL(url); return; }   // une autre lecture a commencé
+  const audio = new Audio(url);
+  audio.onended = () => { URL.revokeObjectURL(url); if (audioServeur === audio) audioServeur = null; };
+  audioServeur = audio;
+  await audio.play();
+}
+
 // Le navigateur renvoie les voix dans un ordre quelconque, et la première de la
 // liste est souvent la plus ancienne (Microsoft Hortense date de Windows 8).
 // On note donc les voix disponibles et on garde la meilleure.
@@ -69,10 +101,8 @@ function meilleureVoix(langue, locale) {
   return dispo.reduce((a, b) => (noterVoix(b, locale) > noterVoix(a, locale) ? b : a));
 }
 
-function speak(text, force = false) {
-  if (!("speechSynthesis" in window) || !text) return;
-  if (!force && !$("voice-on").checked) return;
-  speechSynthesis.cancel();
+function voixNavigateur(text) {
+  if (!("speechSynthesis" in window)) return;
   const u = new SpeechSynthesisUtterance(text);
   const locale = state.config.langues[state.langue].voix;
   u.lang = locale;
@@ -80,6 +110,18 @@ function speak(text, force = false) {
   if (voice) u.voice = voice;
   u.rate = state.niveau === "A1" ? 0.85 : 0.95;
   speechSynthesis.speak(u);
+}
+
+function speak(text, force = false) {
+  if (!text) return;
+  if (!force && !$("voice-on").checked) return;
+  stopVoix();
+  const seq = voixSeq;
+  if ((state.config?.voix_serveur || []).includes(state.langue)) {
+    voixServeur(text, seq).catch(() => { if (seq === voixSeq) voixNavigateur(text); });
+  } else {
+    voixNavigateur(text);
+  }
 }
 
 // ---------- affichage ----------
@@ -182,7 +224,7 @@ function renderStats() {
 
 async function endSession() {
   stopRecording();
-  speechSynthesis?.cancel();
+  stopVoix();
   setBusy(true);
   setStatus("Préparation du bilan…");
   try {
@@ -319,7 +361,7 @@ function enter(user) {
 
 async function signOut(message) {
   stopRecording();
-  speechSynthesis?.cancel();
+  stopVoix();
   if (state.jeton && !message) await api("/api/logout", {}).catch(() => {});
   state.jeton = ""; state.user = null;
   store.del("sessionStorage", "virtualprof.jeton");
@@ -343,7 +385,7 @@ async function startRecording() {
     mic.recorder.ondataavailable = (e) => e.data.size && mic.chunks.push(e.data);
     mic.recorder.onstop = () => { stream.getTracks().forEach((t) => t.stop()); onRecorded(); };
     mic.recorder.start();
-    speechSynthesis?.cancel();
+    stopVoix();
     mic.seconds = 0;
     micUI(true);
     mic.timer = setInterval(() => {
@@ -423,7 +465,9 @@ function fill(select, items) {
     $("mic-hint").textContent = "Mode démo : écris ta phrase. Essaie une erreur, par exemple « je suis 12 ans ».";
   }
   if (!("MediaRecorder" in window)) $("btn-mic").hidden = true;
-  if (!("speechSynthesis" in window)) $("voice-toggle").hidden = true;
+  // La case « Lire à voix haute » ne sert que si une voix existe quelque part.
+  if (!("speechSynthesis" in window) && !c.voix_serveur.length) $("voice-toggle").hidden = true;
+  if (c.voix_serveur.length) $("voice-toggle").title = "Voix hébergée sur le serveur de l'école.";
   speechSynthesis?.getVoices();
 
   $("btn-start").onclick = startSession;
@@ -456,7 +500,7 @@ function fill(select, items) {
     renderDashboard();
   };
   $("btn-mic").onclick = () => (isRecording() ? stopRecording() : startRecording());
-  $("voice-on").onchange = () => { if (!$("voice-on").checked) speechSynthesis?.cancel(); };
+  $("voice-on").onchange = () => { if (!$("voice-on").checked) stopVoix(); };
   $("form-text").onsubmit = (e) => {
     e.preventDefault();
     const v = $("input-text").value;

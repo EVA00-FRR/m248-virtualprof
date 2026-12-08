@@ -23,6 +23,10 @@ desktop.ini
 # Supports de cours et articles tiers (droits d'auteur) : gardés en local, non publiés.
 01_Cours/
 
+# Modèles de voix Piper (~60 Mo chacun) : retéléchargeables avec
+# 05_Prototype/telecharger_voix.py, donc pas dans le dépôt.
+05_Prototype/voix/
+
 # Image de fond dont la licence n'est pas vérifiée : non redistribuée.
 # Le dessin original login-bg.svg sert de remplacement automatique (voir style.css).
 05_Prototype/static/login-bg.webp

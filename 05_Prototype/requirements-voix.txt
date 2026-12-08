@@ -1,0 +1,4 @@
+# Voix hébergée sur le serveur (facultatif).
+# Sans ce paquet, VirtualProf utilise la voix du navigateur.
+# Après l'installation : python telecharger_voix.py
+piper-tts

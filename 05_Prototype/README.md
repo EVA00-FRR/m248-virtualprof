@@ -16,7 +16,7 @@ qui marche de bout en bout.
 2. Il appuie sur **Parler** (ou maintient la touche **Espace**), dit sa phrase, puis appuie sur **Envoyer**. Un chrono s'affiche et l'enregistrement s'arrête seul après 30 secondes. Il peut aussi écrire sa phrase.
 3. L'audio est transcrit par **Whisper** (Infomaniak, en Suisse).
 4. Le **modèle de langage** (Mistral via Infomaniak) répond en 1 à 3 phrases et donne une correction.
-5. La réponse est lue à voix haute par la **voix du navigateur** (Web Speech API). La case « Lire à voix haute » coupe la voix ; le bouton 🔊 permet de réécouter. Le temps de réponse s'affiche sous la conversation.
+5. La réponse est lue à voix haute par la **voix du serveur** (Piper), ou par la voix du navigateur si Piper n'est pas installé. La case « Lire à voix haute » coupe la voix ; le bouton 🔊 permet de réécouter. Le temps de réponse s'affiche sous la conversation.
 6. **Terminer la séance** affiche le bilan pour l'enseignant : 4 chiffres (prises de parole, corrections, temps de réponse moyen, durée), le texte du bilan, et les boutons **Copier le bilan** et **Imprimer**. Le bilan est « envoyé » à l'enseignant·e de la classe.
 7. Le compte **Enseignant·e** ouvre un **tableau de bord** : nombre de séances, élèves actifs, prises de parole, erreurs relevées, et le détail de chaque bilan. Il peut aussi faire une séance d'essai.
 
@@ -73,9 +73,40 @@ static/logo.svg       logo VirtualProf
 static/login-bg.webp  image de fond de l'écran de connexion (à remplacer par une image libre de droits avant diffusion)
 static/login-bg.svg   fond de secours (dessin original, libre de droits) — non utilisé par défaut
 static/portail_maquette.html   maquette d'un portail scolaire fictif (pour le pitch)
+telecharger_voix.py   installe les voix Piper dans voix/ (facultatif)
+requirements-voix.txt dépendance de la voix hébergée (facultatif)
+voix/                 modèles Piper, ~60 Mo chacun — pas dans le dépôt Git
 .env.example          modèle de configuration
 lancer.bat            installe les dépendances et lance le serveur (Windows)
 ```
+
+### La voix : serveur d'abord, navigateur en secours
+
+La voix du navigateur n'est pas la même d'un poste à l'autre : deux élèves côte à côte
+n'entendent pas la même prononciation, et sur un vieux Windows la voix est très robotique.
+**Piper** règle ça : il tourne sur le serveur de l'école, donc la voix est identique partout
+et le texte ne sort pas du serveur.
+
+Installation (une seule fois) :
+
+```
+python -m pip install -r requirements-voix.txt
+python telecharger_voix.py
+```
+
+| Langue | Modèle | Pourquoi |
+|---|---|---|
+| français | `fr_FR-siwis-medium` | corpus SIWIS, enregistré en Suisse romande |
+| allemand | `de_DE-thorsten-medium` | la voix allemande la plus propre du catalogue |
+| italien | `it_IT-paola-medium` | — |
+| anglais | `en_GB-cori-medium` | anglais britannique, comme le réglage de la langue |
+
+Le serveur charge un modèle au début de la séance (2 secondes), puis chaque phrase
+prend environ **0,1 seconde** à fabriquer. Au niveau A1, la voix parle 25 % plus lentement.
+
+**Si Piper n'est pas installé, rien ne casse** : `/api/config` annonce une liste de voix
+vide et le navigateur parle, comme avant. Même chose si le serveur tombe en panne pendant
+une séance : le navigateur prend le relais sans message d'erreur.
 
 ### Maquette du portail scolaire
 
@@ -85,7 +116,7 @@ lancer.bat            installe les dépendances et lance le serveur (Windows)
 
 | Route | Rôle |
 |---|---|
-| `GET /api/config` | Langues, niveaux, thèmes, et si le serveur est en mode démo |
+| `GET /api/config` | Langues, niveaux, thèmes, mode démo, et les langues dont le serveur a la voix |
 | `GET /api/comptes` | Liste des comptes de démonstration |
 | `POST /api/login` | Connexion simulée : renvoie un jeton de session (2 heures) |
 | `GET /api/moi` | Profil du compte connecté |
@@ -93,6 +124,7 @@ lancer.bat            installe les dépendances et lance le serveur (Windows)
 | `POST /api/start` | Première phrase du professeur pour la langue, le niveau et le thème choisis |
 | `POST /api/chat` | Réponse et correction à la dernière phrase de l'élève |
 | `POST /api/transcribe` | Audio de l'élève → texte (Whisper) ; indisponible en mode démo |
+| `POST /api/voix` | Texte → audio WAV avec la voix du serveur (Piper) ; 503 si elle n'est pas installée |
 | `POST /api/bilan` | Bilan de la séance pour l'enseignant |
 
 `/api/start`, `/api/chat`, `/api/transcribe` et `/api/bilan` demandent d'être connecté (en-tête `Authorization: Bearer <jeton>`), sinon le serveur répond 401.
@@ -117,8 +149,7 @@ Les réponses de `/api/start`, `/api/chat` et `/api/bilan` contiennent `"secours
 - La transcription asynchrone ajoute quelques secondes d'attente.
 - La connexion est simulée : comptes fictifs dans `server.py`. Le formulaire de connexion accepte n'importe quel identifiant et mot de passe (maquette, aucune vérification). La vraie version utiliserait le compte scolaire de l'élève.
 - Les bilans du tableau de bord sont gardés seulement dans le navigateur (`localStorage`) : l'enseignant·e les voit uniquement sur le même appareil. Les jetons de session sont en mémoire et disparaissent quand on relance le serveur.
-- La voix du navigateur change d'un poste à l'autre. Le prototype choisit la meilleure voix
-  installée (il préfère les voix « Natural », « Neural » ou Google quand elles existent), mais
-  sur un poste qui n'a que les anciennes voix Windows, il n'y a rien de mieux à prendre.
-  Piper, hébergé sur le serveur de l'école, est prévu pour une version suivante : même voix
-  partout, et un modèle de prononciation identique pour tous les élèves.
+- La voix est celle du serveur (Piper), donc la même partout — à condition d'avoir installé
+  les modèles. Sans eux, on retombe sur la voix du navigateur, qui change d'un poste à l'autre ;
+  le prototype choisit alors la meilleure voix installée (il préfère les voix « Natural »,
+  « Neural » ou Google), mais sur un vieux Windows il n'y a rien de mieux à prendre.

@@ -16,16 +16,18 @@ la séance continue avec les mêmes réponses préécrites.
 Aucune conversation n'est enregistrée sur le serveur.
 """
 import asyncio
+import io
 import json
 import os
 import re
 import secrets
 import time
+import wave
 from pathlib import Path
 
 import httpx
 from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -63,6 +65,58 @@ NIVEAUX = {
     "B1": "intermédiaire (B1) : phrases plus riches, opinions simples, plusieurs temps",
 }
 THEMES = ["se présenter", "l'école", "les loisirs", "la famille", "la nourriture", "les vacances"]
+
+# --- Voix hébergée (Piper) -----------------------------------------------------
+# La voix du navigateur change d'un poste à l'autre : deux élèves côte à côte
+# n'entendent pas la même prononciation. Piper tourne sur le serveur de l'école,
+# donc la voix est la même partout et le texte ne sort pas du serveur.
+# Les modèles pèsent environ 60 Mo chacun : ils ne sont pas versionnés.
+# Pour les installer : python telecharger_voix.py
+VOIX_DIR = ROOT / "voix"
+VOIX_PIPER = {
+    "fr": "fr_FR-siwis-medium",        # corpus SIWIS, enregistré en Suisse romande
+    "de": "de_DE-thorsten-medium",
+    "it": "it_IT-paola-medium",
+    "en": "en_GB-cori-medium",
+}
+# Débit de lecture : un débutant a besoin d'entendre plus lentement.
+# Piper raisonne en « longueur » : plus le nombre est grand, plus c'est lent.
+LENTEUR = {"A1": 1.25, "A2": 1.1, "B1": 1.0}
+
+_voix_chargees: dict = {}
+
+
+def piper_installe() -> bool:
+    try:
+        import piper_tts  # noqa: F401
+    except ImportError:
+        return False
+    return True
+
+
+def voix_disponibles() -> list:
+    """Langues pour lesquelles le serveur sait parler lui-même."""
+    if not piper_installe():
+        return []
+    return [lg for lg, nom in VOIX_PIPER.items() if (VOIX_DIR / f"{nom}.onnx").is_file()]
+
+
+def charger_voix(langue: str):
+    """Charge le modèle une seule fois, puis le garde en mémoire (2 s au premier appel)."""
+    if langue not in _voix_chargees:
+        from piper_tts import PiperVoice
+        _voix_chargees[langue] = PiperVoice.load(VOIX_DIR / f"{VOIX_PIPER[langue]}.onnx")
+    return _voix_chargees[langue]
+
+
+def synthese_wav(texte: str, langue: str, niveau: str) -> bytes:
+    from piper_tts import SynthesisConfig
+    voix = charger_voix(langue)
+    tampon = io.BytesIO()
+    with wave.open(tampon, "wb") as fichier:
+        voix.synthesize_wav(texte, fichier, SynthesisConfig(length_scale=LENTEUR.get(niveau, 1.0)))
+    return tampon.getvalue()
+
 
 app = FastAPI(title="VirtualProf")
 
@@ -260,7 +314,8 @@ def check(req: ChatRequest) -> None:
 
 @app.get("/api/config")
 def config():
-    return {"demo": DEMO, "langues": LANGUES, "niveaux": list(NIVEAUX), "themes": THEMES}
+    return {"demo": DEMO, "langues": LANGUES, "niveaux": list(NIVEAUX), "themes": THEMES,
+            "voix_serveur": voix_disponibles()}
 
 
 # --- Connexion simulée -------------------------------------------------------------
@@ -322,6 +377,11 @@ def logout(authorization: str = Header("")):
 @app.post("/api/start")
 async def start(req: ChatRequest, user: dict = Depends(utilisateur)):
     check(req)
+    # Le premier chargement d'un modèle Piper prend quelques secondes : on le
+    # lance en arrière-plan dès le début de la séance, pendant que l'élève lit
+    # la première question. La séance n'attend pas ce chargement.
+    if req.langue in voix_disponibles() and req.langue not in _voix_chargees:
+        asyncio.create_task(asyncio.to_thread(charger_voix, req.langue))
     if DEMO:
         return scripted_start(req.langue, req.theme)
     try:
@@ -360,6 +420,28 @@ async def transcribe(audio: UploadFile = File(...), langue: str = Form("fr"), us
         raise HTTPException(413, "Enregistrement trop long.")
     text = await transcribe_audio(data, audio.filename or "eleve.webm", langue)
     return {"texte": text}
+
+
+class VoixRequest(BaseModel):
+    texte: str = ""
+    langue: str = "fr"
+    niveau: str = "A1"
+
+
+@app.post("/api/voix")
+async def voix(req: VoixRequest, user: dict = Depends(utilisateur)):
+    """Lit un texte avec la voix du serveur et renvoie un fichier WAV."""
+    texte = req.texte.strip()
+    if req.langue not in LANGUES or req.niveau not in NIVEAUX:
+        raise HTTPException(400, "Langue ou niveau inconnu.")
+    if not texte or len(texte) > 1000:
+        raise HTTPException(400, "Texte à lire absent ou trop long.")
+    if req.langue not in voix_disponibles():
+        raise HTTPException(503, "Voix non installée sur ce serveur : le navigateur prend le relais.")
+    # La synthèse occupe le processeur : on la sort de la boucle d'événements
+    # pour que le serveur continue de répondre aux autres élèves.
+    data = await asyncio.to_thread(synthese_wav, texte, req.langue, req.niveau)
+    return Response(content=data, media_type="audio/wav")
 
 
 class BilanRequest(ChatRequest):
@@ -401,6 +483,18 @@ def bilan_simple(req: BilanRequest, nb: int) -> str:
     else:
         piste = "passer au niveau suivant ou à un nouveau thème."
     return "\n".join(lignes + ["", "Piste de travail : " + piste])
+
+
+@app.middleware("http")
+async def pas_de_cache(request, call_next):
+    """Le navigateur garde longtemps les fichiers de /static : après une
+    modification, l'ancienne version restait affichée. En local, ça ne coûte
+    rien de les redemander à chaque fois, et la démonstration montre toujours
+    l'état réel du code."""
+    reponse = await call_next(request)
+    if request.url.path == "/" or request.url.path.startswith("/static"):
+        reponse.headers["Cache-Control"] = "no-store"
+    return reponse
 
 
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")

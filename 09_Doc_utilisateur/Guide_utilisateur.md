@@ -170,7 +170,7 @@ Une confirmation est demandée. ⚠️ C'est **définitif**.
 | **« Je n'ai rien entendu »** | Parle plus fort et plus près du micro ; vérifie que le casque est bien branché. |
 | **« Enregistrement trop court »** | Parle au moins 1 seconde avant d'envoyer. |
 | **« L'IA ne répond pas : réponse préécrite »** | Normal : le **mode secours** a pris le relais, la séance continue. Préviens la personne responsable. |
-| **Aucune voix ne se fait entendre** | Vérifie que **Lire à voix haute** est coché et que le son n'est pas coupé. |
+| **Aucune voix ne se fait entendre** | Vérifie que **Lire à voix haute** est coché et que le son n'est pas coupé. La voix vient du serveur de l'école : si elle n'est pas installée, c'est celle du navigateur, qui peut être différente d'un poste à l'autre. |
 | **On me redemande de me connecter** | La session de 2 heures a expiré. Reconnecte-toi. |
 | **Le tableau de bord est vide** | Les bilans sont liés à l'appareil. Vérifie que tu es sur le même ordinateur, et que l'élève est bien de ta classe. |
 
