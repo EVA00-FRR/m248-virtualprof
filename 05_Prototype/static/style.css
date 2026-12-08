@@ -169,25 +169,3 @@ button.small { min-height: 32px; padding: 4px 10px; font-size: .85rem; }
   body { background: #fff; color: #000; }
   .card { border: none; }
 }
-
-/* ========================================================================
-   Curseurs personnalisés « fraise » (dessins originaux, static/cursors/)
-   Pour revenir aux curseurs du système : supprimer tout ce bloc.
-   Le mot-clé après chaque url() est la solution de repli du navigateur.
-   ======================================================================== */
-body {
-  cursor: url("/static/cursors/default.png") 0 0, auto;
-}
-a, button, summary, select, .compte, .toggle, .speak {
-  cursor: url("/static/cursors/pointer.png") 3 0, pointer;
-}
-input[type="text"], input[type="password"] {
-  cursor: url("/static/cursors/text.png") 6 11, text;
-}
-button:disabled {
-  cursor: url("/static/cursors/not-allowed.png") 10 10, not-allowed;
-}
-/* Pendant que VirtualProf réfléchit (classe posée par app.js) */
-body.busy, body.busy a, body.busy button, body.busy input {
-  cursor: url("/static/cursors/progress.png") 6 8, progress;
-}

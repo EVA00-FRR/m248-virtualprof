@@ -44,7 +44,6 @@ const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart
 
 function setBusy(busy) {
   state.busy = busy;
-  document.body.classList.toggle("busy", busy);   // curseur « sablier »
   $("btn-mic").disabled = busy || state.config.demo;
   document.querySelector("#form-text button").disabled = busy;
   $("btn-end").disabled = busy;
