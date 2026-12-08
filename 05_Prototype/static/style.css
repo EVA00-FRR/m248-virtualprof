@@ -86,6 +86,13 @@ button:disabled { opacity: .5; cursor: not-allowed; }
   background: var(--corr-bg); border-left: 4px solid var(--corr-line);
 }
 .typing { align-self: flex-start; color: var(--muted); font-style: italic; }
+/* Coup de pouce : ni une question du professeur, ni une correction. */
+.indice {
+  align-self: flex-start; max-width: 85%; font-size: .9rem; padding: 8px 12px;
+  border-radius: 10px; background: var(--prof); border-left: 4px solid var(--brand);
+}
+.indice-btn { white-space: nowrap; }
+.msg-ech.ech-indice { background: var(--prof); border-left: 4px solid var(--brand); }
 .composer { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
 .mic {
   display: flex; align-items: center; gap: 8px; background: var(--brand); color: var(--brand-ink);

@@ -5,7 +5,7 @@ const state = {
   config: null, langue: "fr", niveau: "A1", theme: "",
   // echange : la séance telle qu'elle s'est affichée (questions, réponses et
   // corrections dans l'ordre), pour que l'enseignant·e puisse la relire.
-  messages: [], corrections: [], echange: [], latencies: [], startedAt: 0, busy: false,
+  messages: [], corrections: [], echange: [], indices: 0, latencies: [], startedAt: 0, busy: false,
   jeton: "", user: null,
 };
 const SECTIONS = ["login", "dashboard", "setup", "session", "report"];
@@ -188,6 +188,29 @@ async function handleReply(promise, t0 = performance.now()) {
   }
 }
 
+// Coup de pouce : l'élève bloqué demande de l'aide plutôt que de rester muet.
+// L'indice compte dans le bilan : l'enseignant·e voit où ça a coincé.
+async function demanderIndice() {
+  if (state.busy) return;
+  setBusy(true);
+  showTyping(true);
+  try {
+    const r = await api("/api/indice", payload());
+    state.indices += 1;
+    state.echange.push({ qui: "indice", texte: r.indice });
+    const li = document.createElement("li");
+    li.className = "indice";
+    li.textContent = "💡 " + r.indice;
+    $("chat").append(li);
+    li.scrollIntoView({ behavior: "smooth", block: "end" });
+  } catch (e) {
+    setStatus("⚠️ " + e.message);
+  }
+  showTyping(false);
+  setBusy(false);
+  $("input-text").focus();
+}
+
 async function sendStudent(text, t0) {
   text = text.trim();
   if (!text || state.busy) return;
@@ -201,7 +224,7 @@ async function sendStudent(text, t0) {
 
 async function startSession() {
   state.langue = $("langue").value; state.niveau = $("niveau").value; state.theme = $("theme").value;
-  state.messages = []; state.corrections = []; state.echange = [];
+  state.messages = []; state.corrections = []; state.echange = []; state.indices = 0;
   state.latencies = []; state.startedAt = Date.now();
   $("chat").innerHTML = "";
   $("session-title").textContent =
@@ -240,7 +263,7 @@ async function endSession() {
   setBusy(true);
   setStatus("Préparation du bilan…");
   try {
-    const r = await api("/api/bilan", { ...payload(), corrections: state.corrections });
+    const r = await api("/api/bilan", { ...payload(), corrections: state.corrections, indices: state.indices });
     const statsText = renderStats();
     const texte = r.secours ? `${r.bilan}\n\n(Bilan simplifié : l'IA ne répondait pas.)` : r.bilan;
     $("bilan").textContent = texte;
@@ -301,7 +324,7 @@ function echangeElement(b) {
   }
   const liste = document.createElement("ol");
   liste.className = "echange";
-  const nom = { prof: "VirtualProf", eleve: b.eleve, correction: "Correction" };
+  const nom = { prof: "VirtualProf", eleve: b.eleve, correction: "Correction", indice: "Indice demandé" };
   for (const ligne of b.echange) {
     const li = document.createElement("li");
     // ech- : préfixe propre au tableau de bord, pour ne pas hériter du placement
@@ -524,6 +547,7 @@ function fill(select, items) {
 
   $("btn-start").onclick = startSession;
   $("btn-end").onclick = endSession;
+  $("btn-indice").onclick = demanderIndice;
   $("btn-copy").onclick = copyReport;
   $("btn-print").onclick = () => window.print();
   $("btn-restart").onclick = () => (state.user.role === "enseignant" ? renderDashboard() : show("setup"));

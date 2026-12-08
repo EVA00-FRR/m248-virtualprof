@@ -345,6 +345,11 @@ async def attente_demo() -> None:
     await asyncio.sleep(random.uniform(0.7, 1.3))
 
 
+def scripted_indice(langue: str) -> dict:
+    """Coup de pouce préécrit : valable quelle que soit la question posée."""
+    return {"indice": SCENARIOS[langue]["indice"]}
+
+
 def secours(reply: dict, erreur: Exception) -> dict:
     """Mode secours : l'IA ne répond pas (réseau, crédits, panne) → on garde la séance en vie."""
     print(f"[VirtualProf] IA indisponible, réponse préécrite utilisée : {erreur}")
@@ -471,6 +476,33 @@ async def chat(req: ChatRequest, user: dict = Depends(utilisateur)):
     return parse_reply(raw)
 
 
+@app.post("/api/indice")
+async def indice(req: ChatRequest, user: dict = Depends(utilisateur)):
+    """Coup de pouce : l'élève bloqué demande de l'aide au lieu de rester muet.
+
+    L'indice est écrit en français (comme les corrections) et ne donne jamais la
+    réponse entière : il rappelle le sens de la question et propose un début de
+    phrase, pour que l'élève produise quand même ses mots.
+    """
+    check(req)
+    if DEMO:
+        await attente_demo()
+        return scripted_indice(req.langue)
+    derniere = next((m.content for m in reversed(req.messages) if m.role == "assistant"), "")
+    try:
+        texte = await llm([
+            {"role": "system", "content":
+                "Tu aides un élève de l'école obligatoire bloqué devant une question en "
+                f"{LANGUES[req.langue]['nom']} (niveau {req.niveau}). Réponds en français, en deux phrases "
+                "maximum : dis ce que la question demande, puis propose un début de phrase en "
+                f"{LANGUES[req.langue]['nom']} qu'il pourra compléter. Ne donne jamais la réponse complète."},
+            {"role": "user", "content": f"Question posée à l'élève : « {derniere[:500]} »"},
+        ], max_tokens=120)
+    except (HTTPException, httpx.HTTPError) as e:
+        return secours(scripted_indice(req.langue), e)
+    return {"indice": texte}
+
+
 @app.post("/api/transcribe")
 async def transcribe(audio: UploadFile = File(...), langue: str = Form("fr"), user: dict = Depends(utilisateur)):
     if not MICRO:
@@ -510,6 +542,7 @@ async def voix(req: VoixRequest, user: dict = Depends(utilisateur)):
 
 class BilanRequest(ChatRequest):
     corrections: list[str] = []
+    indices: int = 0          # nombre de coups de pouce demandés pendant la séance
 
 
 @app.post("/api/bilan")
@@ -549,8 +582,13 @@ def bilan_simple(req: BilanRequest, nb: int) -> str:
     if astuces:
         lignes.append(f"- {astuces} réponse{pluriel(astuces)} très courte{pluriel(astuces)} : "
                       "encourager les phrases complètes.")
+    if req.indices:
+        lignes.append(f"- {req.indices} indice{pluriel(req.indices)} demandé{pluriel(req.indices)} : "
+                      "l'élève a eu besoin d'aide pour se lancer.")
     if nb < 3:
         piste = "faire une séance plus longue (au moins 5 prises de parole) pour avoir un bilan utile."
+    elif req.indices >= 3:
+        piste = "le thème semble difficile : le revoir en classe, ou refaire une séance au niveau en dessous."
     elif erreurs:
         piste = "reprendre en classe les points relevés ci-dessus, puis refaire une séance sur le même thème."
     else:

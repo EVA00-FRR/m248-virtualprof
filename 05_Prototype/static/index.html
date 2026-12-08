@@ -6,7 +6,7 @@
   <title>VirtualProf</title>
   <!-- ?v= : à augmenter après une modification, pour que le navigateur
        recharge le fichier au lieu de ressortir sa copie en cache. -->
-  <link rel="stylesheet" href="/static/style.css?v=8">
+  <link rel="stylesheet" href="/static/style.css?v=9">
 </head>
 <body>
   <div id="login-bg" aria-hidden="true"></div>
@@ -118,6 +118,8 @@
           <input id="input-text" type="text" autocomplete="off" placeholder="… ou écris ta phrase ici" maxlength="500">
           <button class="primary" type="submit">Envoyer</button>
         </form>
+        <button id="btn-indice" class="ghost indice-btn" type="button"
+                title="Un coup de pouce, sans donner la réponse">💡 Indice</button>
       </div>
       <p id="mic-hint" class="hint">Appuie sur « Parler », ou maintiens la touche Espace pendant que tu parles.</p>
       <p id="status" class="status" role="status"></p>
@@ -138,6 +140,6 @@
   </main>
 
   <footer>Arasaka IT · Prototype pour le DIP · Données hébergées en Suisse</footer>
-  <script src="/static/app.js?v=8"></script>
+  <script src="/static/app.js?v=9"></script>
 </body>
 </html>

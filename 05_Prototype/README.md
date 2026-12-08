@@ -17,8 +17,9 @@ qui marche de bout en bout.
 3. L'audio est transcrit par **Whisper** (Infomaniak, en Suisse).
 4. Le **modèle de langage** (Mistral via Infomaniak) répond en 1 à 3 phrases et donne une correction.
 5. La réponse est lue à voix haute par la **voix du serveur** (Piper), ou par la voix du navigateur si Piper n'est pas installé. La case « Lire à voix haute » coupe la voix ; le bouton 🔊 permet de réécouter. Le temps de réponse s'affiche sous la conversation.
-6. **Terminer la séance** affiche le bilan pour l'enseignant : 4 chiffres (prises de parole, corrections, temps de réponse moyen, durée), le texte du bilan, et les boutons **Copier le bilan** et **Imprimer**. Le bilan est « envoyé » à l'enseignant·e de la classe.
-7. Le compte **Enseignant·e** ouvre un **tableau de bord** : nombre de séances, élèves actifs, prises de parole, erreurs relevées, et le détail de chaque bilan. En dépliant une séance, l'enseignant·e lit aussi tout le **déroulement** : les questions posées par VirtualProf, les réponses de l'élève et les corrections, dans l'ordre. Il peut aussi faire une séance d'essai.
+6. S'il bloque, le bouton **💡 Indice** lui donne un coup de pouce : ce que la question demande et un début de phrase à compléter, jamais la réponse entière. Les indices demandés apparaissent dans le bilan.
+7. **Terminer la séance** affiche le bilan pour l'enseignant : 4 chiffres (prises de parole, corrections, temps de réponse moyen, durée), le texte du bilan, et les boutons **Copier le bilan** et **Imprimer**. Le bilan est « envoyé » à l'enseignant·e de la classe.
+8. Le compte **Enseignant·e** ouvre un **tableau de bord** : nombre de séances, élèves actifs, prises de parole, erreurs relevées, et le détail de chaque bilan. En dépliant une séance, l'enseignant·e lit aussi tout le **déroulement** : les questions posées par VirtualProf, les réponses de l'élève et les corrections, dans l'ordre. Il peut aussi faire une séance d'essai.
 
 Pour la démo du pitch : se connecter en « Élève A », faire une séance, se déconnecter, puis se connecter en « Enseignant·e » pour montrer le bilan reçu.
 
@@ -126,9 +127,10 @@ une séance : le navigateur prend le relais sans message d'erreur.
 | `POST /api/chat` | Réponse et correction à la dernière phrase de l'élève |
 | `POST /api/transcribe` | Audio de l'élève → texte (Whisper) ; indisponible en mode démo |
 | `POST /api/voix` | Texte → audio WAV avec la voix du serveur (Piper) ; 503 si elle n'est pas installée |
+| `POST /api/indice` | Coup de pouce quand l'élève bloque, sans donner la réponse |
 | `POST /api/bilan` | Bilan de la séance pour l'enseignant |
 
-`/api/start`, `/api/chat`, `/api/transcribe` et `/api/bilan` demandent d'être connecté (en-tête `Authorization: Bearer <jeton>`), sinon le serveur répond 401.
+`/api/start`, `/api/chat`, `/api/indice`, `/api/transcribe` et `/api/bilan` demandent d'être connecté (en-tête `Authorization: Bearer <jeton>`), sinon le serveur répond 401.
 
 Les réponses de `/api/start`, `/api/chat` et `/api/bilan` contiennent `"secours": true` quand elles viennent des réponses préécrites parce que l'IA n'a pas répondu.
 ```

@@ -1,6 +1,7 @@
 {
   "_lisez_moi": "Réponses préécrites du mode démo et du mode secours. Une liste de 6 questions par thème et par langue. On peut modifier les textes librement ; garder les mêmes noms de thèmes que dans server.py.",
   "fr": {
+    "indice": "Réponds par une phrase complète, pas juste un mot. Si tu n'as pas compris la question, écris « Je ne comprends pas » : VirtualProf la reformulera.",
     "ouverture": "Bonjour ! Je suis VirtualProf. Aujourd'hui, on parle de « {theme} ».",
     "reactions": ["Très bien !", "Super, merci !", "D'accord, c'est intéressant !", "Bravo !", "Ah, chouette !"],
     "fin": "Merci pour cette belle conversation ! Clique sur « Terminer la séance » pour voir ton bilan.",
@@ -15,6 +16,7 @@
     }
   },
   "de": {
+    "indice": "Commence ta phrase par « Ich… » et réponds par une phrase complète. Si tu n'as pas compris, écris « Ich verstehe nicht » : VirtualProf reformulera.",
     "ouverture": "Hallo! Ich bin VirtualProf. Heute sprechen wir über das Thema « {theme} ».",
     "reactions": ["Sehr gut!", "Super, danke!", "Interessant!", "Prima!", "Toll!"],
     "fin": "Danke für das schöne Gespräch! Klicke auf « Terminer la séance », um deine Bilanz zu sehen.",
@@ -29,6 +31,7 @@
     }
   },
   "it": {
+    "indice": "Commence ta phrase par « Io… » et réponds par une phrase complète. Si tu n'as pas compris, écris « Non capisco » : VirtualProf reformulera.",
     "ouverture": "Ciao! Sono VirtualProf. Oggi parliamo di « {theme} ».",
     "reactions": ["Molto bene!", "Bravo, grazie!", "Interessante!", "Perfetto!", "Che bello!"],
     "fin": "Grazie per questa bella conversazione! Clicca su « Terminer la séance » per vedere il tuo bilancio.",
@@ -43,6 +46,7 @@
     }
   },
   "en": {
+    "indice": "Commence ta phrase par « I… » et réponds par une phrase complète. Si tu n'as pas compris, écris « I don't understand » : VirtualProf reformulera.",
     "ouverture": "Hello! I'm VirtualProf. Today we're talking about « {theme} ».",
     "reactions": ["Very good!", "Great, thank you!", "Interesting!", "Well done!", "Nice!"],
     "fin": "Thank you for this nice conversation! Click « Terminer la séance » to see your report.",
