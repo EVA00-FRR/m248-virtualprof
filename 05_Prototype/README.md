@@ -117,4 +117,8 @@ Les réponses de `/api/start`, `/api/chat` et `/api/bilan` contiennent `"secours
 - La transcription asynchrone ajoute quelques secondes d'attente.
 - La connexion est simulée : comptes fictifs dans `server.py`. Le formulaire de connexion accepte n'importe quel identifiant et mot de passe (maquette, aucune vérification). La vraie version utiliserait le compte scolaire de l'élève.
 - Les bilans du tableau de bord sont gardés seulement dans le navigateur (`localStorage`) : l'enseignant·e les voit uniquement sur le même appareil. Les jetons de session sont en mémoire et disparaissent quand on relance le serveur.
-- La voix du navigateur change d'un poste à l'autre. Piper est prévu pour une version suivante.
+- La voix du navigateur change d'un poste à l'autre. Le prototype choisit la meilleure voix
+  installée (il préfère les voix « Natural », « Neural » ou Google quand elles existent), mais
+  sur un poste qui n'a que les anciennes voix Windows, il n'y a rien de mieux à prendre.
+  Piper, hébergé sur le serveur de l'école, est prévu pour une version suivante : même voix
+  partout, et un modèle de prononciation identique pour tous les élèves.

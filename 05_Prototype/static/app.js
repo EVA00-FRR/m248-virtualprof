@@ -50,13 +50,33 @@ function setBusy(busy) {
 }
 
 // ---------- synthèse vocale (Web Speech API du navigateur) ----------
+// Le navigateur renvoie les voix dans un ordre quelconque, et la première de la
+// liste est souvent la plus ancienne (Microsoft Hortense date de Windows 8).
+// On note donc les voix disponibles et on garde la meilleure.
+const VOIX_RECENTES = /natural|neural|online|premium|enhanced|google/i;
+
+function noterVoix(v, locale) {
+  let note = 0;
+  if (VOIX_RECENTES.test(v.name)) note += 100;            // voix de synthèse récente
+  if (!v.localService) note += 20;                        // voix en ligne, souvent meilleure
+  if (v.lang.replace("_", "-") === locale) note += 10;    // bonne variante régionale
+  return note;
+}
+
+function meilleureVoix(langue, locale) {
+  const dispo = speechSynthesis.getVoices().filter((v) => v.lang.startsWith(langue));
+  if (!dispo.length) return null;
+  return dispo.reduce((a, b) => (noterVoix(b, locale) > noterVoix(a, locale) ? b : a));
+}
+
 function speak(text, force = false) {
   if (!("speechSynthesis" in window) || !text) return;
   if (!force && !$("voice-on").checked) return;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = state.config.langues[state.langue].voix;
-  const voice = speechSynthesis.getVoices().find((v) => v.lang.startsWith(state.langue));
+  const locale = state.config.langues[state.langue].voix;
+  u.lang = locale;
+  const voice = meilleureVoix(state.langue, locale);
   if (voice) u.voice = voice;
   u.rate = state.niveau === "A1" ? 0.85 : 0.95;
   speechSynthesis.speak(u);
