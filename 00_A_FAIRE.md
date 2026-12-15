@@ -1,36 +1,42 @@
 # Pense-bête — ce qui reste à faire avant le rendu
 
-Tout le reste est fait. Ces deux points demandent une information que seul le groupe a,
-et les deux sont **indispensables** : un critère d'examen tombe directement dessus.
+Il ne reste qu'**un** point, et il demande une information que seul le groupe a.
 
 ---
 
-## 1. Les noms sur la page de garde
+## 1. Le nom de l'enseignant·e sur la page de garde
 
-La page de garde affiche encore **« à compléter »** à deux endroits :
+La page de garde affiche encore **« à compléter »** à un endroit :
 
 | Champ | Valeur actuelle |
 |---|---|
-| Groupe | `à compléter (noms des membres)` |
+| Groupe | Alvin et Eva ✅ |
 | Enseignant | `à compléter` |
 
 **Où :** `06_Rendus/Rapport_VirtualProf.docx`, première page.
-Ouvrir le fichier dans Word, remplacer les deux lignes, enregistrer, puis réenregistrer en PDF
+Ouvrir le fichier dans Word, remplacer la ligne, enregistrer, puis réenregistrer en PDF
 (*Fichier → Exporter → Créer PDF/XPS*) pour que `Rapport_VirtualProf.pdf` soit à jour aussi.
-
-> ⚠️ Cette modification se fait **dans le fichier Word**, pas dans le rapport en ligne.
-> Si quelqu'un réexporte le rapport depuis Claude, les noms sont à remettre.
-> Donc : à faire en dernier, après toute régénération du rapport.
 
 Vérifier aussi la **date** : elle indique le 1er décembre 2026.
 
 ---
 
-## 2. Les prénoms dans la répartition du pitch
+## Si le rapport est régénéré depuis le rapport en ligne
 
-Le critère demande un pitch **réparti équitablement entre les membres**. Le découpage est prêt,
-il manque qui fait quoi.
+La page de garde est ajoutée par un script, elle n'est pas écrite dans le rapport en
+ligne : une régénération la réécrit. Valeurs à y remettre :
 
-**Où :** `08_Pitch/Pitch_VirtualProf_script.md`, section « Répartition entre les membres ».
-Remplacer les `…` de la première colonne par les prénoms. Un découpage à deux et à quatre
-est proposé juste en dessous si vous n'êtes pas trois.
+| Champ | Valeur |
+|---|---|
+| Groupe | Alvin et Eva |
+| Enseignant | *(à compléter par le groupe)* |
+| Date | 1er décembre 2026 |
+
+---
+
+## Déjà fait
+
+- Les trois rendus : rapport, prototype, pitch.
+- La répartition du pitch entre Alvin et Eva — `08_Pitch/Pitch_VirtualProf_script.md`.
+- Toute la documentation à jour avec le prototype : bouton Indice, mode api, réessai
+  quand le service d'IA se dit saturé, et l'échange complet dans le tableau de bord.

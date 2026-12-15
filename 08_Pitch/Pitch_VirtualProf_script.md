@@ -18,16 +18,19 @@ Pour régénérer un PDF ou un .pptx depuis le deck en ligne : l'ouvrir (lien ci
 
 ## Répartition entre les membres
 
-L'évaluation demande que le pitch soit **réparti équitablement**. Voici un découpage à trois, avec un temps de parole proche pour chacun. Écrire les prénoms dans la première colonne avant de répéter.
+L'évaluation demande que le pitch soit **réparti équitablement**. Le groupe est à deux,
+Alvin et Eva, d'où ce découpage — le temps de parole est presque identique des deux côtés.
 
 | Qui | Diapos | Contenu | Durée visée |
 |---|---|---|---|
-| … | 1, 2, 3 | Présentation du groupe, le problème, la solution | ≈ 3 min 30 |
-| … | 4 | Comment ça marche **et la démonstration en direct** | ≈ 4 min |
-| … | 5, 6, 7, 8, 9 | Le choix, les données, les technologies, la suite, la demande | ≈ 4 min |
+| **Alvin** | 1, 2, 3, 4 | Présentation du groupe, le problème, la solution, comment ça marche **et la démonstration en direct** | ≈ 6 min |
+| **Eva** | 5, 6, 7, 8, 9 | Le choix, les données, les technologies, la suite, la demande | ≈ 5 min |
 
-À deux : le premier prend les diapos 1 à 4 avec la démo, le second les diapos 5 à 9.
-À quatre : couper la dernière ligne en deux (diapos 5–6, puis 7–9).
+Les deux rôles s'échangent sans rien réécrire : si c'est Eva qui préfère faire la
+démonstration, il suffit d'inverser les deux lignes.
+
+Si quelqu'un se joint au groupe, couper la première ligne (diapos 1–3, puis 4 avec la démo)
+ou la seconde (diapos 5–6, puis 7–9).
 
 Celui ou celle qui fait la démonstration la lance **avant** de commencer à parler : le serveur doit déjà tourner et l'écran être partagé.
 
@@ -52,8 +55,9 @@ Voici le parcours d'une phrase. L'élève parle, Whisper transcrit, le modèle d
 1. Lancer `lancer.bat`, ouvrir http://localhost:8000.
 2. Sur l'écran d'identification (aux couleurs VirtualProf), taper n'importe quel identifiant et mot de passe — ou cliquer « Ou choisir un compte de démonstration » puis « Élève A ».
 3. Choisir un thème, écrire 3 ou 4 phrases dont une avec une erreur (par ex. « Ich bin 13 Jahre »). Montrer la correction.
-4. Terminer la séance, montrer le bilan.
-5. Se déconnecter, se connecter en « Enseignant·e », montrer le bilan reçu dans le tableau de bord.
+4. Cliquer **💡 Indice** sur une question : montrer qu'il donne un début de phrase, jamais la réponse.
+5. Terminer la séance, montrer le bilan.
+6. Se déconnecter, se connecter en « Enseignant·e », montrer le bilan reçu dans le tableau de bord, puis **déplier la séance** pour montrer tout l'échange : les questions, les réponses de l'élève et les corrections.
 
 ### 5. Pourquoi VirtualProf (le choix)
 Pour choisir, nous avons comparé nos quatre idées sur une matrice bénéfice/coût. LinguaFit et ExoGen sont peu coûteuses, mais elles travaillent peu l'oral. Le jeu LinguaQuest coûte cher pour un bénéfice moyen. VirtualProf a le plus grand bénéfice : il coûte plus cher, donc nous le planifions par étapes.

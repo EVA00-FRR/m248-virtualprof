@@ -26,6 +26,5 @@ Ils sont privés : il faut les partager depuis le menu Partager pour que le grou
 
 ## Reste à faire
 
-Tout est dans [`00_A_FAIRE.md`](00_A_FAIRE.md) : les deux points indispensables (les noms sur
-la page de garde, les prénoms dans la répartition du pitch), puis ce qui est recommandé et
-ce qui est optionnel.
+Tout est dans [`00_A_FAIRE.md`](00_A_FAIRE.md) : il ne reste que le nom de l'enseignant·e
+sur la page de garde du rapport.
