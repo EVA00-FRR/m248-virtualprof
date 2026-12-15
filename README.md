@@ -32,6 +32,7 @@ pendant que l'enseignant garde la main grâce à un bilan de chaque séance.
 |---|---|
 | 🗣️ **Parler** | L'élève converse à voix haute, en temps réel, dans la langue qu'il apprend |
 | 📈 **Progresser** | Réponses calibrées sur le niveau A1, A2 ou B1 — et **une seule** correction à la fois |
+| 💡 **Débloquer** | Le bouton **Indice** donne un coup de pouce quand l'élève sèche — jamais la réponse entière |
 | 📋 **Suivre** | À la fin de la séance, l'enseignant reçoit un bilan : prises de parole, erreurs, piste de travail |
 | 🇨🇭 **Protéger** | Transcription et IA chez Infomaniak, en Suisse. Aucune conversation enregistrée, aucun nom envoyé à l'IA |
 
@@ -67,13 +68,14 @@ Puis → **http://localhost:8000**
 Sans clé API, le prototype démarre en **mode démo** : conversation écrite avec des
 réponses préécrites par thème et correction des erreurs fréquentes. Rien à configurer.
 
-### Les trois modes
+### Les quatre modes
 
 | Mode | Quand | Ce qui marche |
 |---|---|---|
 | **Démo** | pas de `.env` | Conversation écrite, réponses préécrites par thème, corrections automatiques |
-| **Réel** | `.env` rempli | Micro, transcription Whisper, vraie IA, bilan rédigé par l'IA |
-| **Secours** | l'IA ne répond pas | La séance continue avec les réponses préécrites — le cours n'est jamais bloqué |
+| **Réel** | clé Infomaniak dans `.env` | Micro, transcription Whisper, vraie IA, bilan rédigé par l'IA |
+| **Api** | un autre service **compatible OpenAI** dans `.env` | Vraie IA chez un service à palier gratuit (Groq, Mistral AI, Google AI Studio…). ⚠️ Les données sortent de Suisse : pour les essais, pas pour une classe |
+| **Secours** | l'IA ne répond pas | Le serveur réessaie deux fois quand le service se dit saturé, puis la séance continue avec les réponses préécrites — le cours n'est jamais bloqué |
 
  **Comment s'en servir** → [Guide d'utilisation](09_Doc_utilisateur/Guide_utilisateur.md) (élève et enseignant·e)
  Installation et configuration → [`05_Prototype/README.md`](05_Prototype/README.md)
@@ -112,8 +114,9 @@ Index détaillé : [`LISEZMOI.md`](LISEZMOI.md)
 
 - La **connexion est une maquette** : n'importe quel identifiant et mot de passe
   fonctionnent. Ce n'est pas un service d'authentification réel.
-- Le prototype n'a pas encore été testé avec une vraie clé Infomaniak ni avec de
-  vrais élèves — c'est la première étape du déploiement prévu.
+- Le prototype a été testé avec une **vraie IA**, mais via un service gratuit
+  (mode api), pas encore avec une clé Infomaniak ni avec de vrais élèves — c'est la
+  première étape du déploiement prévu.
 - Les supports de cours et une image de fond non libre de droits sont exclus du
   dépôt (voir [`.gitignore`](.gitignore)) ; l'interface utilise alors une
   illustration originale.

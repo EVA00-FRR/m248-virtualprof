@@ -66,7 +66,7 @@ Pour passer en mode réel :
 ## Structure
 
 ```
-server.py             serveur FastAPI (API, règles du professeur virtuel, modes démo et secours)
+server.py             serveur FastAPI (API, règles du professeur virtuel, les quatre modes)
 demo_scenarios.json   réponses préécrites par langue et par thème
 static/index.html     interface élève
 static/app.js         micro, conversation, synthèse vocale, bilan
@@ -118,7 +118,7 @@ une séance : le navigateur prend le relais sans message d'erreur.
 
 | Route | Rôle |
 |---|---|
-| `GET /api/config` | Langues, niveaux, thèmes, mode démo, et les langues dont le serveur a la voix |
+| `GET /api/config` | Langues, niveaux, thèmes, mode en cours (`démo`, `réel`, `api`), micro disponible ou non, et les langues dont le serveur a la voix |
 | `GET /api/comptes` | Liste des comptes de démonstration |
 | `POST /api/login` | Connexion simulée : renvoie un jeton de session (2 heures) |
 | `GET /api/moi` | Profil du compte connecté |
@@ -133,7 +133,6 @@ une séance : le navigateur prend le relais sans message d'erreur.
 `/api/start`, `/api/chat`, `/api/indice`, `/api/transcribe` et `/api/bilan` demandent d'être connecté (en-tête `Authorization: Bearer <jeton>`), sinon le serveur répond 401.
 
 Les réponses de `/api/start`, `/api/chat` et `/api/bilan` contiennent `"secours": true` quand elles viennent des réponses préécrites parce que l'IA n'a pas répondu.
-```
 
 ## Routes Infomaniak utilisées
 
@@ -146,7 +145,8 @@ Les réponses de `/api/start`, `/api/chat` et `/api/bilan` contiennent `"secours
 
 ## Limites connues (à mentionner dans le rapport)
 
-- On n'a pas testé avec un vrai compte Infomaniak. Le code a été vérifié avec un faux serveur qui imite l'API documentée, y compris une panne de l'IA (mode secours).
+- On n'a pas testé avec un vrai compte Infomaniak. Le code a été vérifié de deux façons : un faux serveur qui imite l'API documentée (y compris une panne de l'IA, donc le mode secours), puis une **vraie clé** chez un service compatible OpenAI (mode api) — conversation, correction, indice et bilan ont bien fonctionné de bout en bout.
+- Le palier gratuit utilisé pour ces essais est lent et irrégulier : de **1,7 à 30 secondes** par réponse, et un appel sur huit échoue malgré les deux réessais. Pour le pitch, mieux vaut le mode démo ; une clé Infomaniak payante n'a pas ce problème.
 - Le mode démo ne comprend pas le sens des réponses : il pose les questions dans l'ordre et ne reconnaît que quelques erreurs fréquentes.
 - Whisper est moins précis sur les voix d'enfants : il faut tester avec de vrais élèves.
 - La transcription asynchrone ajoute quelques secondes d'attente.

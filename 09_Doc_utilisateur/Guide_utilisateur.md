@@ -93,7 +93,19 @@ Trois choses à savoir :
 > **Conseil** : fais des phrases complètes. « Ja » compte comme une prise de parole,
 > mais tu n'apprends rien. Vise au moins **5 prises de parole** par séance.
 
-### 5. Terminer et voir son bilan
+### 5. Si tu bloques : le bouton Indice
+
+Tu ne sais pas quoi répondre ? Clique sur **💡 Indice**. VirtualProf t'explique ce que
+la question demande et te donne un **début de phrase à compléter** — par exemple :
+
+> 💡 Cette question te demande ton prénom en allemand. Commence par « Ich heiße… ».
+
+- Il ne donne **jamais la réponse entière** : c'est à toi de finir la phrase.
+- Tu peux en demander plusieurs, mais ils sont **comptés dans le bilan**.
+  Si tu en demandes trois ou plus, ton enseignant·e verra que le niveau ou le thème
+  était peut-être trop difficile.
+
+### 6. Terminer et voir son bilan
 
 ![Bilan de séance](../docs/03-bilan.jpg)
 
@@ -106,7 +118,8 @@ Clique sur **Terminer la séance**. Tu vois alors :
 | **Temps de réponse moyen** | La rapidité de VirtualProf (pas ta note !) |
 | **Durée de la séance** | Le temps total |
 
-En dessous : le **texte du bilan**, avec les points relevés et une **piste de travail**.
+En dessous : le **texte du bilan**, avec les points relevés, le nombre d'**indices
+demandés** et une **piste de travail**.
 
 Deux boutons : **Copier le bilan** et **Imprimer**.
 Le bilan est aussi **envoyé à ton enseignant·e**.
@@ -140,10 +153,18 @@ Clique sur la ligne d'un élève pour la **déplier**. Tu obtiens :
 - les chiffres de la séance (prises de parole, corrections, durée) ;
 - le **résumé** de la séance (langue, niveau, thème) ;
 - les **points relevés** — les erreurs précises, avec la correction ;
-- une **piste de travail** à reprendre en classe.
+- le nombre d'**indices demandés** par l'élève ;
+- une **piste de travail** à reprendre en classe ;
+- le **déroulement complet de la séance** : les questions posées par VirtualProf, les
+  réponses de l'élève, les corrections et les indices demandés, dans l'ordre.
 
 > **Comment s'en servir** : repère les erreurs qui reviennent chez plusieurs élèves.
 > C'est le signe d'un point de grammaire à retravailler avec toute la classe.
+> Le déroulement te montre *comment* l'élève s'est exprimé, pas seulement ses chiffres :
+> des réponses d'un mot ou trois indices sur la même question valent un coup d'œil.
+
+> Les séances enregistrées avant cette version n'ont que le bilan : un message le signale
+> à la place du déroulement.
 
 ### 3. Faire une séance d'essai
 
@@ -165,7 +186,8 @@ Une confirmation est demandée. ⚠️ C'est **définitif**.
 
 | Problème | Que faire |
 |---|---|
-| **Le bouton Parler est grisé** | Tu es en mode démo (pas de clé API). Écris ta phrase à la place. |
+| **Le bouton Parler est grisé** | Le serveur tourne sans transcription (mode démo, ou service d'IA qui ne transcrit pas). Écris ta phrase à la place. |
+| **VirtualProf met longtemps à répondre** | Aux heures de pointe, un service gratuit peut être saturé : le serveur réessaie deux fois avant de basculer sur les réponses préécrites. Patiente, la séance n'est pas bloquée. |
 | **« Micro inaccessible »** | Autorise le micro dans le navigateur (icône 🔒 à gauche de l'adresse), puis recharge la page. |
 | **« Je n'ai rien entendu »** | Parle plus fort et plus près du micro ; vérifie que le casque est bien branché. |
 | **« Enregistrement trop court »** | Parle au moins 1 seconde avant d'envoyer. |
@@ -183,6 +205,10 @@ Une confirmation est demandée. ⚠️ C'est **définitif**.
 - La transcription et l'IA tournent chez **Infomaniak, en Suisse**.
 - La clé d'accès à l'IA **ne quitte jamais le serveur** de l'école.
 
+> ⚠️ Le prototype sait aussi tourner avec un service d'IA gratuit étranger (**mode api**),
+> utilisé pour les essais : là, les phrases de l'élève sortent de Suisse. Pour une classe,
+> c'est Infomaniak.
+
 ---
 
 ## Limites de ce prototype
@@ -192,7 +218,8 @@ Une confirmation est demandée. ⚠️ C'est **définitif**.
   préparées et ne reconnaît que quelques erreurs fréquentes.
 - La reconnaissance vocale est **moins précise sur les voix d'enfants** — c'est le
   premier point à tester avec de vrais élèves.
-- La **voix de lecture change d'un ordinateur à l'autre** (elle vient du navigateur).
+- La **voix de lecture** vient du serveur de l'école (identique partout) ; si elle n'y est
+  pas installée, c'est celle du navigateur, qui change d'un ordinateur à l'autre.
 - Les bilans restent **dans le navigateur**, pas sur un serveur.
 
 ---
