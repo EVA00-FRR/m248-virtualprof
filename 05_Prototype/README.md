@@ -63,6 +63,44 @@ Pour passer en mode réel :
 
 > Ne partagez jamais le fichier `.env` : il contient votre clé secrète.
 
+### Mode api : la clé utilisée pour nos essais
+
+Sans compte Infomaniak payant, nous avons fait tourner une vraie IA avec une clé
+gratuite de **Google AI Studio**. C'est ce qui a servi à tester le prototype de bout
+en bout ; la marche à suivre, pour la refaire :
+
+1. Aller sur **[aistudio.google.com](https://aistudio.google.com/apikey)** et se connecter avec un compte Google.
+2. Cliquer sur **« Create API key »**, choisir ou créer un projet, puis copier la clé.
+3. Copier `.env.example` en `.env` et remplir **uniquement** le bloc « Mode api » :
+
+   ```
+   OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai
+   OPENAI_API_KEY=<la clé copiée>
+   OPENAI_MODEL=gemini-3.5-flash-lite
+   OPENAI_STT_MODEL=
+   ```
+
+4. Laisser `INFOMANIAK_API_KEY` vide : la clé Infomaniak est prioritaire, elle
+   désactiverait le mode api.
+5. Relancer `server.py`. La console doit afficher
+   `[VirtualProf] mode API https://generativelanguage.googleapis.com/v1beta/openai · modèle gemini-3.5-flash-lite · pas de micro`,
+   et l'interface un badge **Mode api**.
+
+| Détail | Valeur |
+|---|---|
+| Service | Google AI Studio (palier gratuit, pas de carte bancaire) |
+| Adresse compatible OpenAI | `https://generativelanguage.googleapis.com/v1beta/openai` |
+| Modèle | `gemini-3.5-flash-lite` |
+| Micro | **désactivé** : ce service ne transcrit pas via cette adresse, donc l'élève écrit |
+| Mesuré | 7 appels sur 8 aboutissent, de 1,7 à 30 secondes par réponse |
+
+> **Si le modèle répond 404**, c'est qu'il a été remplacé : le message d'erreur de Google
+> donne le nom du nouveau, à recopier dans `OPENAI_MODEL`. C'est ce qui nous est arrivé
+> avec `gemini-2.5-flash`.
+
+> **Une clé se révoque** : si elle a été collée dans un message, un ticket ou une capture
+> d'écran, elle n'est plus secrète — la supprimer dans AI Studio et en créer une autre.
+
 ## Structure
 
 ```
@@ -145,7 +183,7 @@ Les réponses de `/api/start`, `/api/chat` et `/api/bilan` contiennent `"secours
 
 ## Limites connues (à mentionner dans le rapport)
 
-- On n'a pas testé avec un vrai compte Infomaniak. Le code a été vérifié de deux façons : un faux serveur qui imite l'API documentée (y compris une panne de l'IA, donc le mode secours), puis une **vraie clé** chez un service compatible OpenAI (mode api) — conversation, correction, indice et bilan ont bien fonctionné de bout en bout.
+- On n'a pas testé avec un vrai compte Infomaniak. Le mode réel suit la documentation de l'API, mais il n'a jamais tourné contre le vrai service. Ce qui a été vérifié avec une **vraie clé**, c'est le mode api (Google AI Studio, voir plus haut) : conversation, correction, indice et bilan fonctionnent de bout en bout, et le mode secours a pris le relais quand le service était saturé.
 - Le palier gratuit utilisé pour ces essais est lent et irrégulier : de **1,7 à 30 secondes** par réponse, et un appel sur huit échoue malgré les deux réessais. Pour le pitch, mieux vaut le mode démo ; une clé Infomaniak payante n'a pas ce problème.
 - Le mode démo ne comprend pas le sens des réponses : il pose les questions dans l'ordre et ne reconnaît que quelques erreurs fréquentes.
 - Whisper est moins précis sur les voix d'enfants : il faut tester avec de vrais élèves.
