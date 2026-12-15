@@ -115,8 +115,11 @@ Index détaillé : [`LISEZMOI.md`](LISEZMOI.md)
 - La **connexion est une maquette** : n'importe quel identifiant et mot de passe
   fonctionnent. Ce n'est pas un service d'authentification réel.
 - Le prototype a été testé avec une **vraie IA**, mais via un service gratuit
-  (mode api), pas encore avec une clé Infomaniak ni avec de vrais élèves — c'est la
-  première étape du déploiement prévu.
+  (mode api : une clé Google AI Studio, modèle `gemini-3.5-flash-lite`), pas encore avec
+  une clé Infomaniak ni avec de vrais élèves — c'est la première étape du déploiement prévu.
+- **Le micro n'est pas actif aujourd'hui** : la transcription de la parole passe par
+  Infomaniak, que nous n'avons pas pu activer, et le service gratuit utilisé pour les
+  essais ne transcrit pas. L'élève écrit sa phrase ; VirtualProf lui répond à voix haute.
 - Les supports de cours et une image de fond non libre de droits sont exclus du
   dépôt (voir [`.gitignore`](.gitignore)) ; l'interface utilise alors une
   illustration originale.
