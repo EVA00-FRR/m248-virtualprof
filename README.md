@@ -106,7 +106,7 @@ La **clé API ne quitte jamais le serveur** : le navigateur ne parle qu'à FastA
 | [`05_Prototype`](05_Prototype) | **Le prototype** — serveur, interface, scénarios de démo |
 | [`06_Rendus`](06_Rendus) | Rapport de projet (Word + PDF) |
 | [`08_Pitch`](08_Pitch) | Pitch PowerPoint et script oral |
-| [`09_Doc_utilisateur`](09_Doc_utilisateur) | **Guide d'utilisation** — élève, enseignant·e, dépannage |
+| [`09_Doc_utilisateur`](09_Doc_utilisateur) | **Guide d'utilisation** — installation, élève, enseignant·e, dépannage |
 
 Index détaillé : [`LISEZMOI.md`](LISEZMOI.md)
 

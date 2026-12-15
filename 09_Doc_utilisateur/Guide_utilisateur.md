@@ -2,8 +2,9 @@
 
 Arasaka IT · Module 248
 
-Ce guide explique comment utiliser VirtualProf. Il est en deux parties :
-**[pour l'élève](#partie-1--pour-lélève)** et **[pour l'enseignant·e](#partie-2--pour-lenseignante)**.
+Ce guide explique comment installer et utiliser VirtualProf. Il est en trois parties :
+**[installer](#partie-0--installer-virtualprof)**, **[pour l'élève](#partie-1--pour-lélève)**
+et **[pour l'enseignant·e](#partie-2--pour-lenseignante)**.
 À la fin : **[que faire si ça ne marche pas](#en-cas-de-problème)**.
 
 > **À savoir avant de commencer**
@@ -12,15 +13,96 @@ Ce guide explique comment utiliser VirtualProf. Il est en deux parties :
 
 ---
 
-## Avant de commencer
+## Partie 0 — Installer VirtualProf
 
-| Il te faut | Pourquoi |
+Cette partie s'adresse à la personne qui **reçoit le dossier zippé** et veut faire tourner
+le prototype sur son ordinateur. Un élève qui utilise VirtualProf en classe n'a rien à
+installer : il reçoit un lien et passe directement à la [partie 1](#partie-1--pour-lélève).
+
+### Ce qu'il faut télécharger
+
+| Quoi | Où | Taille | Obligatoire ? |
+|---|---|---|---|
+| **Python 3.10 ou plus récent** | [python.org/downloads](https://www.python.org/downloads/) | ≈ 25 Mo | **Oui** — c'est le seul programme à installer |
+| **Le dossier VirtualProf** | le fichier `.zip` rendu avec ce guide | ≈ 2 Mo | **Oui** |
+| Les bibliothèques (FastAPI, uvicorn, httpx, python-multipart) | téléchargées toutes seules au premier lancement | ≈ 30 Mo | Oui, mais automatique — il faut juste **internet la première fois** |
+| La voix du serveur (Piper + 4 modèles de voix) | `python telecharger_voix.py`, voir plus bas | ≈ 240 Mo | Non — sans elle, c'est le navigateur qui lit à voix haute |
+| Une clé d'IA | voir `05_Prototype/README.md` | — | Non — sans clé, VirtualProf tourne en **mode démo** |
+
+Navigateurs testés : Chrome, Edge, Firefox. Un **casque avec micro** est utile pour parler,
+mais pas nécessaire : on peut écrire ses phrases.
+
+### Installer en trois étapes (Windows)
+
+1. **Installer Python.** Télécharger la dernière version sur
+   [python.org/downloads](https://www.python.org/downloads/), lancer le fichier, et —
+   c'est le point important — **cocher « Add python.exe to PATH »** sur le premier écran
+   avant de cliquer sur *Install Now*. Sans cette case, rien ne marchera ensuite.
+2. **Dézipper le dossier.** Clic droit sur le `.zip` → **Extraire tout**, puis choisir un
+   endroit simple (le Bureau, par exemple). Il faut bien **extraire** : un programme lancé
+   depuis l'intérieur du zip ne fonctionne pas.
+3. **Lancer.** Ouvrir le dossier `05_Prototype` et double-cliquer sur **`lancer.bat`**.
+   Une fenêtre noire s'ouvre, installe les bibliothèques la première fois (une minute
+   environ), puis le navigateur s'ouvre sur **http://localhost:8000**.
+
+> La fenêtre noire **doit rester ouverte** : c'est le serveur. Si la page du navigateur
+> s'affiche avant que le serveur soit prêt, il suffit de la recharger (F5).
+> Pour arrêter VirtualProf : **Ctrl+C** dans cette fenêtre, ou la fermer.
+
+### Sur Mac, sur Linux, ou à la main
+
+`lancer.bat` ne marche que sous Windows. Ailleurs, ouvrir un terminal dans le dossier
+`05_Prototype` et taper :
+
+```
+python -m pip install -r requirements.txt
+python server.py
+```
+
+Puis ouvrir **http://localhost:8000** dans le navigateur.
+
+### Vérifier que l'installation a réussi
+
+L'écran de connexion VirtualProf s'affiche, et une fois connecté on lit
+**« Mode démo — réponses préécrites par thème »**. Une conversation écrite complète est
+alors possible, sans aucune clé : c'est le signe que tout est en place.
+
+### Facultatif : la voix du serveur
+
+Sans cette étape, les réponses sont lues par la voix du navigateur, qui change d'un
+ordinateur à l'autre. Pour avoir la même voix partout, dans le dossier `05_Prototype` :
+
+```
+python -m pip install -r requirements-voix.txt
+python telecharger_voix.py
+```
+
+Le téléchargement fait environ **240 Mo** (quatre langues, une voix chacune) et ne se fait
+qu'une fois. Relancer ensuite `server.py`.
+
+### Préparer le dossier à rendre (pour le groupe)
+
+Avant de zipper le projet, **supprimer quatre choses** :
+
+| À supprimer | Pourquoi |
 |---|---|
-| Un ordinateur ou une tablette | VirtualProf s'ouvre dans le navigateur, rien à installer |
-| **Un casque avec micro** | Pour parler sans déranger la classe, et pour être mieux compris |
-| Le lien de VirtualProf | Par défaut : `http://localhost:8000` |
+| `05_Prototype/.env` | Il contient la **clé d'API secrète**. Elle ne doit jamais être partagée. |
+| `05_Prototype/voix/` | 242 Mo de modèles de voix, qui se retéléchargent avec `telecharger_voix.py`. |
+| `05_Prototype/static/login-bg.webp` | Image dont la licence n'est pas vérifiée. Sans elle, le dessin original `login-bg.svg` s'affiche. |
+| `01_Cours/` | Supports du cours, pas notre travail. |
 
-Navigateurs testés : Chrome, Edge, Firefox.
+Le zip fait alors environ **2 Mo** au lieu de 244.
+
+> **Plus sûr et plus rapide** : laisser Git faire le zip, puisque ces quatre éléments sont
+> déjà exclus du dépôt. Dans le dossier du projet :
+>
+> ```
+> git archive --format=zip HEAD -o VirtualProf.zip
+> ```
+>
+> Le fichier obtenu (1,6 Mo) contient exactement ce qui est publié sur GitHub — donc
+> jamais la clé d'API, même par distraction. Vérifié : extrait dans un dossier vierge,
+> `python server.py` démarre en mode démo et l'interface répond.
 
 ---
 
@@ -183,6 +265,19 @@ Une confirmation est demandée. ⚠️ C'est **définitif**.
 ---
 
 ## En cas de problème
+
+### Pendant l'installation
+
+| Problème | Que faire |
+|---|---|
+| **« python n'est pas reconnu… »** | La case « Add python.exe to PATH » n'a pas été cochée. Relancer l'installateur de Python, choisir *Modify* ou réinstaller en cochant la case. |
+| **La fenêtre noire s'ouvre et se referme aussitôt** | Ouvrir l'invite de commandes, taper `cd ` puis glisser le dossier `05_Prototype` dedans, Entrée, puis `python server.py` : le message d'erreur reste affiché et devient lisible. |
+| **L'installation des bibliothèques échoue** | Il faut internet au premier lancement. Derrière un pare-feu d'école, essayer depuis une autre connexion : une fois installées, elles le restent. |
+| **« address already in use » ou page blanche** | Le port 8000 est déjà pris. Dans l'invite de commandes : `set PORT=8001` puis `python server.py`, et ouvrir `http://localhost:8001`. |
+| **Le pare-feu Windows demande une autorisation** | Accepter pour les **réseaux privés**. Le serveur ne sort pas de l'ordinateur. |
+| **Le navigateur affiche « site inaccessible »** | Le serveur n'est pas encore prêt ou la fenêtre noire a été fermée. La rouvrir avec `lancer.bat`, puis recharger la page. |
+
+### Pendant une séance
 
 | Problème | Que faire |
 |---|---|
