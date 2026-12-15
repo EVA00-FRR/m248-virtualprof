@@ -77,7 +77,7 @@ réponses préécrites par thème et correction des erreurs fréquentes. Rien à
 | **Api** | un autre service **compatible OpenAI** dans `.env` | Vraie IA chez un service à palier gratuit (Groq, Mistral AI, Google AI Studio…). ⚠️ Les données sortent de Suisse : pour les essais, pas pour une classe |
 | **Secours** | l'IA ne répond pas | Le serveur réessaie deux fois quand le service se dit saturé, puis la séance continue avec les réponses préécrites — le cours n'est jamais bloqué |
 
- **Comment s'en servir** → [Guide d'utilisation](09_Doc_utilisateur/Guide_utilisateur.md) (élève et enseignant·e)
+ **Comment s'en servir** → [Guide d'utilisation](09_Doc_utilisateur/Guide_utilisateur.md) — installation, élève, enseignant·e ([version PDF](09_Doc_utilisateur/Guide_utilisateur.pdf))
  Installation et configuration → [`05_Prototype/README.md`](05_Prototype/README.md)
 
 ## Architecture

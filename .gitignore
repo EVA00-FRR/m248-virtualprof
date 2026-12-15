@@ -34,3 +34,6 @@ desktop.ini
 # Divers
 *.log
 .DS_Store
+
+# Le zip de rendu, fabrique par "git archive" (voir le guide d utilisation)
+/VirtualProf.zip

@@ -14,7 +14,7 @@ Réponse à l'appel d'offres du DIP : une solution web avec de l'IA pour l'écol
 | `05_Prototype` | Prototype VirtualProf : double-clic sur `lancer.bat`, puis http://localhost:8000 (voir son README) |
 | `06_Rendus` | Rapport en Word et en PDF, avec page de garde et numéros de page (copie du rapport en ligne, état du 15 décembre 2026, sommaire avec numéros de page) |
 | `08_Pitch` | Script oral du pitch et marche à suivre pour exporter les diapos ; diapos en ligne : https://claude.ai/artifact/3Hvj5LjaxFDb2MwfNdb2m5 |
-| `09_Doc_utilisateur` | Guide d'utilisation de VirtualProf : installation (ce qu'il faut télécharger, comment lancer, comment préparer le zip), partie élève, partie enseignant·e, dépannage |
+| `09_Doc_utilisateur` | Guide d'utilisation de VirtualProf : installation (ce qu'il faut télécharger, comment lancer, comment préparer le zip), partie élève, partie enseignant·e, dépannage. En Markdown et en **PDF** (`Guide_utilisateur.pdf`, 10 pages, à remettre tel quel) |
 | `docs` | Captures d'écran du prototype utilisées par le README et le guide |
 
 ## Rendus en ligne
